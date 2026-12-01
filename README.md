@@ -1,0 +1,176 @@
+# RentForge — Equipment Rental Platform
+
+RentForge is a full-stack equipment rental marketplace where people can rent professional gear from verified owners, and owners can list, approve and manage rentals from their own dashboard. Built with Next.js App Router, Better Auth, Tailwind/shadcn and Framer Motion on the front end, with an Express + MongoDB API and Stripe payments.
+
+**Live site:** _add the production URL after deployment_  
+**Backend API:** _add the deployed Express URL after deployment_  
+**Backend repository:** _add the backend GitHub URL after deployment_
+
+## Purpose
+
+Most professional equipment sits idle most of the year. RentForge makes it easy to find the right tool for a job, book it with clear terms, pay securely through Stripe and keep a permanent rental record — while giving owners an approval-based workflow and admins the moderation tools to keep the marketplace trustworthy.
+
+## Key features
+
+### Public experience
+
+- Animated home page with search, six featured approved listings, category browser, reviews, "how it works", owner CTA and FAQ sections.
+- Public catalogue with **server-side** search, category/rental-type/availability filters, sorting and pagination.
+- Responsive three-column equipment grid, purpose-built empty/error states and a custom 404 page.
+- About, How It Works and Contact pages.
+
+### Authentication and roles
+
+- Email/password registration (name, email, photo URL, password) with uppercase, lowercase and 6+ character rules, plus optional Google sign-in.
+- Better Auth with the MongoDB adapter, secure session cookies and a server-side JWT bridge to the Express API.
+- Three roles: `customer` (default), `owner` and `admin`, enforced in the UI, in Next.js route groups and by Express middleware (`verifyToken`, `verifyRenter`, `verifyOwner`, `verifyAdmin`).
+- Customers can safely enable owner tools from their profile. Admin role changes take effect immediately because the API resolves roles from MongoDB on every request.
+- Private routes survive a full reload: the proxy only checks the Better Auth session cookie, so signed-in users are not bounced to `/login`.
+
+### Renting
+
+- Private equipment details page with full specs, terms, owner information, favorite toggle and a Book Now modal (dates, quantity, contact, delivery address, notes).
+- Stripe Checkout with server-calculated totals. Payments are confirmed both on the success page and through a signature-verified webhook; stock is decremented exactly once.
+- Payment success page with receipt, booking summary and processing/retry states.
+- Customer dashboard: My Rentals (cancel pending bookings), Favorites and Profile.
+- Owner dashboard: overview with earnings/bookings charts, Add Equipment with imgbb uploads, My Equipment (edit/delete), My Equipment Rental approvals and My Profile.
+- Admin dashboard: overview analytics, All Users (role management and guarded deletion), All Equipment (approve/reject/delete), All Rentals and My Profile.
+
+### Design and UX
+
+- Warm-paper/ink/orange visual system with strong contrast, consistent spacing and reusable UI primitives.
+- Framer Motion in the banner, featured equipment and category sections; reduced-motion support.
+- Light/dark theme, mobile navigation, dashboard drawer, toast notifications and SweetAlert confirmations.
+- Loading skeletons, route-level error boundaries and empty states throughout.
+- `robots` safeguards on private/payment pages; server-side rendering for all role-protected routes.
+
+## Tech stack
+
+**Front end:** Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, shadcn/base-nova, HeroUI, Framer Motion, Better Auth (MongoDB adapter), MongoDB driver, Recharts, SweetAlert2, react-toastify, lucide-react, react-icons, imgbb.
+
+**Back end:** Node.js, Express 5, MongoDB driver, JWT (`jsonwebtoken`), Stripe, node-cron, cors, dotenv.
+
+## Project structure
+
+```
+src/
+├─ app/
+│  ├─ (public pages)/          home, all-equipment, equipment/[id], about, how-it-works, contact
+│  ├─ login/, register/        Better Auth flows
+│  ├─ dashboard/               role groups for customer, owner and admin pages
+│  ├─ payment/success/         Stripe confirmation + receipt
+│  └─ api/                     Better Auth handler, backend JWT bridge, owner upgrade
+├─ components/                 layout, home, equipment, dashboard, auth, payment, contact
+├─ hooks/                      use-api data fetching
+└─ lib/                        api clients, auth, roles, formatting, server guards
+```
+
+## Local setup
+
+### 1. Prerequisites
+
+- Node.js 20+
+- A MongoDB database (Atlas or local)
+- A Stripe account with a test secret key
+- Optional: Google OAuth credentials and an imgbb API key
+
+### 2. Configure environment
+
+Copy the example file and fill in real values:
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_APP_URL` | yes | Public URL of this app |
+| `NEXT_PUBLIC_API_URL` | yes | Express API base URL (no trailing slash) |
+| `BETTER_AUTH_SECRET` | yes | Long random secret used by Better Auth |
+| `BETTER_AUTH_URL` / `NEXT_PUBLIC_BETTER_AUTH_URL` | yes | Same origin as the app |
+| `BETTER_AUTH_MONGODB_URI` | yes | MongoDB connection string |
+| `BETTER_AUTH_DB_NAME` | no | Defaults to `equipment-rental` |
+| `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | no | Enables Google sign-in |
+| `NEXT_PUBLIC_IMGBB_API_KEY` | no | Enables image uploads (URLs always work) |
+| `JWT_SECRET` | yes | Must be identical to the Express API's `JWT_SECRET` |
+
+Run the backend first (see its README), then:
+
+```bash
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>.
+
+### 3. Seed demo data
+
+The seed script creates the demo accounts, 15 equipment listings (including two pending for moderation), six published reviews, a saved favorite and a few bookings/payments:
+
+```bash
+npm run seed
+```
+
+**Demo accounts**
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@rentforge.io` | `Admin@123` |
+| Owner | `owner@rentforge.io` | `Owner@123` |
+| Customer | `customer@rentforge.io` | `Customer@123` |
+
+The login page can fill any of these with one click.
+
+## How authentication connects to the API
+
+1. Better Auth owns identity and sessions (email/password + Google).
+2. The browser calls `POST /api/backend-token`; the Next.js server verifies the Better Auth session and signs a short-lived JWT with the shared `JWT_SECRET`.
+3. `authFetch` sends that JWT to Express.
+4. Express `verifyToken` verifies the JWT, then re-reads the user from MongoDB so role changes and deletions apply immediately.
+5. Next.js route groups call `requireRole("customer" | "owner" | "admin")` server-side; Express routes apply `verifyRenter` / `verifyOwner` / `verifyAdmin`.
+
+## Stripe flow
+
+1. Booking modal → `POST /api/payments/create-checkout-session` (server calculates the total).
+2. Customer pays on Stripe Checkout.
+3. Stripe redirects to `/payment/success?session_id=…&booking_id=…`.
+4. The success page calls `POST /api/payments/confirm`; the webhook (`checkout.session.completed`) does the same reconciliation.
+5. A shared `finalizePaidSession` helper guarantees the booking is marked paid and stock is decremented only once.
+
+For local webhook testing:
+
+```bash
+stripe listen --forward-to localhost:5000/api/payments/webhook
+```
+
+## Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js dev server |
+| `npm run build` | Production build |
+| `npm run start` | Start the production server |
+| `npm run lint` | Run ESLint |
+| `npm run seed` | Seed demo users, equipment, reviews, bookings and payments |
+
+## Deployment
+
+### Front end (Vercel)
+
+1. Import the repository and set the root directory to the front-end package.
+2. Add every variable from the table above, using production values.
+3. Set `NEXT_PUBLIC_API_URL` to the deployed Express API and make sure the API's `CLIENT_URL` includes the Vercel domain.
+4. Deploy.
+
+### Back end
+
+Deploy the Express API (Render, Railway, Fly.io or similar) with `MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLIENT_URL` and `NODE_ENV=production`. Register the production Stripe webhook at `https://<api-domain>/api/payments/webhook`.
+
+> Never commit `.env` files. Use `.env.example` as the template.
+
+## Notes and limitations
+
+- This is an assignment/demo build; Stripe runs in test mode unless live keys are supplied.
+- Payouts to owners are recorded as analytics, not automated bank transfers.
+- Contact messages compose an email in the visitor's mail client; no outbound mail service is configured.
+- Google sign-in, image uploads and Stripe are optional for local UI work, but the core rental flow needs MongoDB and Stripe keys.
