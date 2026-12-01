@@ -643,6 +643,53 @@ if (existingSeedBookings === 0 && approved.length >= 4) {
   console.log("  rentals  existing demo bookings kept");
 }
 
+// The review form only appears for renters with a completed rental, so make
+// sure the main demo customer has one. Existing data is never modified.
+if (customer && approved.length) {
+  const hasCompleted = await bookings.findOne({
+    customerEmail: DEMO_CUSTOMER_EMAIL,
+    bookingStatus: "completed",
+  });
+
+  if (!hasCompleted) {
+    const target =
+      approved.find((item) => item.rentalType === "daily" && item.price < 150) ||
+      approved.find((item) => item.rentalType === "daily") ||
+      approved[approved.length - 1];
+
+    await bookings.insertOne({
+      equipmentId: target._id.toString(),
+      equipmentName: target.name,
+      equipmentImage: target.image,
+      category: target.category,
+      ownerId,
+      ownerEmail,
+      ownerName: owner?.name || OWNER_NAME,
+      customerId: customer._id?.toString() || null,
+      customerEmail: DEMO_CUSTOMER_EMAIL,
+      customerName: customer.name || "Rafiq Ahmed",
+      startDate: daysFromNow(-14),
+      endDate: daysFromNow(-12),
+      quantity: 1,
+      contactNumber: "+880 1712-345678",
+      deliveryAddress: "House 12, Road 7, Dhanmondi, Dhaka",
+      notes: "Completed demo rental so the review form can be tried out.",
+      rentalUnits: 2,
+      unitPrice: target.price,
+      totalAmount: target.price * 2,
+      currency: "usd",
+      paymentStatus: "paid",
+      bookingStatus: "completed",
+      paidAt: daysFromNow(-16),
+      completedAt: daysFromNow(-12),
+      createdAt: daysFromNow(-16),
+      updatedAt: daysFromNow(-12),
+      seedTag: "demo-v1",
+    });
+    console.log(`  rentals  added a completed demo rental for ${DEMO_CUSTOMER_EMAIL}`);
+  }
+}
+
 // Ensure the demo customer sees a saved item on the favorites page.
 if (customer && approved.length) {
   await favorites.updateOne(
