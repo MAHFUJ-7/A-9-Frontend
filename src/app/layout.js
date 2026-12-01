@@ -1,0 +1,54 @@
+import { Inter, JetBrains_Mono, Sora } from "next/font/google";
+import "./globals.css";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import AppToaster from "@/components/providers/AppToaster";
+import AuthTokenBridge from "@/components/providers/AuthTokenBridge";
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const sora = Sora({
+  variable: "--font-sora",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+export const metadata = {
+  title: {
+    default: "RentForge — Equipment rental marketplace",
+    template: "%s | RentForge",
+  },
+  description:
+    "Rent professional equipment from verified owners — construction, photography, agriculture, vehicles, electronics and event gear. Transparent pricing, secure checkout.",
+};
+
+const themeInit = `(function(){try{var t=localStorage.getItem("rentforge-theme");if(t==="dark"){document.documentElement.classList.add("dark")}}catch(e){}})();`;
+
+export default function RootLayout({ children }) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${sora.variable} ${jetbrains.variable} h-full antialiased`}
+    >
+      <body className="flex min-h-full flex-col bg-background">
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+        <AuthTokenBridge />
+        <Navbar />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <AppToaster />
+      </body>
+    </html>
+  );
+}
