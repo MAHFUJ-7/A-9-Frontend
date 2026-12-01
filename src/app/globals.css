@@ -9,10 +9,14 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
-  --font-heading: var(--font-sora);
+  --font-heading: var(--font-manrope);
   --font-mono: var(--font-jetbrains);
   --color-ink: var(--ink);
   --color-paper: var(--paper);
+  --color-lime: var(--lime);
+  --color-lime-foreground: var(--lime-foreground);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -51,78 +55,92 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/*
+  GEARLY design tokens — premium industrial-tech.
+  Light: warm off-white canvas, white surfaces, charcoal text, midnight-navy primary.
+  Dark: deep navy canvas, elevated slate surfaces, lime as the signature accent.
+  Lime is a precision accent — badges, highlights, active states — never a large fill.
+*/
 :root {
-  --radius: 0.5rem;
-  --background: oklch(0.962 0.011 82);
-  --foreground: oklch(0.205 0.008 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.205 0.008 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.205 0.008 250);
-  --primary: oklch(0.63 0.17 55);
-  --primary-foreground: oklch(0.99 0.012 85);
-  --secondary: oklch(0.929 0.015 82);
-  --secondary-foreground: oklch(0.26 0.012 250);
-  --muted: oklch(0.925 0.014 82);
-  --muted-foreground: oklch(0.5 0.014 80);
-  --accent: oklch(0.914 0.02 82);
-  --accent-foreground: oklch(0.26 0.012 250);
-  --destructive: oklch(0.577 0.215 27.3);
-  --border: oklch(0.867 0.016 82);
-  --input: oklch(0.848 0.016 82);
-  --ring: oklch(0.63 0.17 55);
-  --chart-1: oklch(0.63 0.17 55);
-  --chart-2: oklch(0.52 0.096 177);
-  --chart-3: oklch(0.52 0.09 240);
-  --chart-4: oklch(0.56 0.18 25);
-  --chart-5: oklch(0.5 0.12 300);
-  --ink: oklch(0.16 0.008 250);
-  --paper: oklch(0.973 0.009 82);
-  --sidebar: oklch(0.973 0.009 82);
-  --sidebar-foreground: oklch(0.205 0.008 250);
-  --sidebar-primary: oklch(0.63 0.17 55);
-  --sidebar-primary-foreground: oklch(0.99 0.012 85);
-  --sidebar-accent: oklch(0.925 0.014 82);
-  --sidebar-accent-foreground: oklch(0.26 0.012 250);
-  --sidebar-border: oklch(0.867 0.016 82);
-  --sidebar-ring: oklch(0.63 0.17 55);
+  --radius: 0.625rem;
+  --background: #f7f8f5;
+  --foreground: #17202d;
+  --card: #ffffff;
+  --card-foreground: #17202d;
+  --popover: #ffffff;
+  --popover-foreground: #17202d;
+  --primary: #101827;
+  --primary-foreground: #f7f8f5;
+  --secondary: #eef1ec;
+  --secondary-foreground: #263449;
+  --muted: #eef1ec;
+  --muted-foreground: #87909e;
+  --accent: #eef1ec;
+  --accent-foreground: #263449;
+  --destructive: #d64545;
+  --border: #e5e9e3;
+  --input: #dde2da;
+  --ring: #101827;
+  --lime: #c5f36a;
+  --lime-foreground: #101827;
+  --navy: #101827;
+  --navy-foreground: #f3f6fa;
+  --chart-1: #101827;
+  --chart-2: #a3c53a;
+  --chart-3: #263449;
+  --chart-4: #7fb069;
+  --chart-5: #87909e;
+  --ink: #17202d;
+  --paper: #f7f8f5;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #17202d;
+  --sidebar-primary: #101827;
+  --sidebar-primary-foreground: #f7f8f5;
+  --sidebar-accent: #eef1ec;
+  --sidebar-accent-foreground: #263449;
+  --sidebar-border: #e5e9e3;
+  --sidebar-ring: #101827;
   color-scheme: light;
 }
 
 .dark {
-  --background: oklch(0.155 0.005 250);
-  --foreground: oklch(0.948 0.008 82);
-  --card: oklch(0.196 0.006 250);
-  --card-foreground: oklch(0.948 0.008 82);
-  --popover: oklch(0.196 0.006 250);
-  --popover-foreground: oklch(0.948 0.008 82);
-  --primary: oklch(0.76 0.15 65);
-  --primary-foreground: oklch(0.185 0.02 70);
-  --secondary: oklch(0.245 0.007 250);
-  --secondary-foreground: oklch(0.948 0.008 82);
-  --muted: oklch(0.238 0.007 250);
-  --muted-foreground: oklch(0.705 0.01 82);
-  --accent: oklch(0.262 0.009 250);
-  --accent-foreground: oklch(0.948 0.008 82);
-  --destructive: oklch(0.69 0.19 24);
-  --border: oklch(1 0 0 / 11%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.76 0.15 65);
-  --chart-1: oklch(0.76 0.15 65);
-  --chart-2: oklch(0.66 0.11 177);
-  --chart-3: oklch(0.66 0.1 240);
-  --chart-4: oklch(0.68 0.18 25);
-  --chart-5: oklch(0.64 0.13 300);
-  --ink: oklch(0.115 0.004 250);
-  --paper: oklch(0.185 0.006 250);
-  --sidebar: oklch(0.178 0.006 250);
-  --sidebar-foreground: oklch(0.948 0.008 82);
-  --sidebar-primary: oklch(0.76 0.15 65);
-  --sidebar-primary-foreground: oklch(0.185 0.02 70);
-  --sidebar-accent: oklch(0.245 0.007 250);
-  --sidebar-accent-foreground: oklch(0.948 0.008 82);
-  --sidebar-border: oklch(1 0 0 / 11%);
-  --sidebar-ring: oklch(0.76 0.15 65);
+  --background: #0b1220;
+  --foreground: #f3f6fa;
+  --card: #111c2d;
+  --card-foreground: #f3f6fa;
+  --popover: #19263a;
+  --popover-foreground: #f3f6fa;
+  --primary: #c5f36a;
+  --primary-foreground: #101827;
+  --secondary: #19263a;
+  --secondary-foreground: #f3f6fa;
+  --muted: #19263a;
+  --muted-foreground: #93a1b5;
+  --accent: #19263a;
+  --accent-foreground: #f3f6fa;
+  --destructive: #f07167;
+  --border: rgb(243 246 250 / 10%);
+  --input: rgb(243 246 250 / 16%);
+  --ring: #c5f36a;
+  --lime: #c5f36a;
+  --lime-foreground: #101827;
+  --navy: #111c2d;
+  --navy-foreground: #f3f6fa;
+  --chart-1: #c5f36a;
+  --chart-2: #7fb069;
+  --chart-3: #5b8def;
+  --chart-4: #e0a458;
+  --chart-5: #93a1b5;
+  --ink: #101827;
+  --paper: #111c2d;
+  --sidebar: #111c2d;
+  --sidebar-foreground: #f3f6fa;
+  --sidebar-primary: #c5f36a;
+  --sidebar-primary-foreground: #101827;
+  --sidebar-accent: #19263a;
+  --sidebar-accent-foreground: #f3f6fa;
+  --sidebar-border: rgb(243 246 250 / 10%);
+  --sidebar-ring: #c5f36a;
   color-scheme: dark;
 }
 
@@ -142,7 +160,8 @@
     @apply font-heading;
   }
   ::selection {
-    background: color-mix(in oklch, var(--primary) 28%, transparent);
+    background: color-mix(in oklch, var(--lime) 55%, transparent);
+    color: var(--lime-foreground);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -159,7 +178,7 @@
     @apply inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-primary;
   }
   .display {
-    @apply font-heading font-semibold tracking-[-0.035em];
+    @apply font-heading font-bold tracking-[-0.04em];
   }
   .card-surface {
     @apply rounded-xl border border-border bg-card;
@@ -168,25 +187,47 @@
     @apply mb-1.5 block text-[12.5px] font-medium text-foreground/80;
   }
   .field-input {
-    @apply h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary focus:ring-4 focus:ring-primary/10;
+    @apply h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-ring focus:ring-4 focus:ring-ring/15;
+  }
+  /* Full-bleed navy section used for heroes and CTAs */
+  .navy-section {
+    @apply bg-navy text-navy-foreground;
   }
   .blueprint {
     background-image:
-      linear-gradient(to right, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 6%, transparent) 1px, transparent 1px);
     background-size: 60px 60px;
   }
   .blueprint-inverse {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.06) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.06) 1px, transparent 1px);
+      linear-gradient(to right, rgb(243 246 250 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(243 246 250 / 0.05) 1px, transparent 1px);
     background-size: 60px 60px;
   }
   .hairline {
     @apply border-t border-border;
   }
   .stat-value {
-    @apply font-heading text-3xl font-semibold tracking-tight tabular-nums;
+    @apply font-heading text-3xl font-bold tracking-tight tabular-nums;
+  }
+  /* Lime highlight marker for key words in headings */
+  .lime-marker {
+    @apply relative inline-block;
+  }
+  .lime-marker::after {
+    content: "";
+    position: absolute;
+    left: -0.1em;
+    right: -0.1em;
+    bottom: 0.08em;
+    height: 0.32em;
+    background: var(--lime);
+    z-index: -1;
+    border-radius: 2px;
+  }
+  .dark .lime-marker::after {
+    background: color-mix(in oklch, var(--lime) 38%, transparent);
   }
 }
 
