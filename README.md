@@ -15,7 +15,7 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 ### Public experience
 
 - Animated home page with search, six featured approved listings, category browser, reviews, "how it works", owner CTA and FAQ sections.
-- Public catalogue with **server-side** search, category/rental-type/availability filters, sorting and pagination.
+- Public catalogue with **server-side** search, category/rental-type/availability filters, sorting (newest, price, name A–Z / Z–A) and pagination.
 - Responsive three-column equipment grid, purpose-built empty/error states and a custom 404 page.
 - About, How It Works and Contact pages.
 
@@ -24,12 +24,13 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 - Email/password registration (name, email, photo URL, password) with uppercase, lowercase and 6+ character rules, plus optional Google sign-in.
 - Better Auth with the MongoDB adapter, secure session cookies and a server-side JWT bridge to the Express API.
 - Three roles: `customer` (default), `owner` and `admin`, enforced in the UI, in Next.js route groups and by Express middleware (`verifyToken`, `verifyRenter`, `verifyOwner`, `verifyAdmin`).
-- Customers can safely enable owner tools from their profile. Admin role changes take effect immediately because the API resolves roles from MongoDB on every request.
+- Customers can safely enable owner tools from their profile (`PATCH /api/users/me/become-owner`); the role is re-read from MongoDB, so the owner workspace is available immediately (owner and renter dashboards are separate workspaces). Admin role changes take effect immediately too because both apps resolve roles from the database on every request.
 - Private routes survive a full reload: the proxy only checks the Better Auth session cookie, so signed-in users are not bounced to `/login`.
 
 ### Renting
 
 - Private equipment details page with full specs, terms, owner information, favorite toggle and a Book Now modal (dates, quantity, contact, delivery address, notes).
+- Equipment reviews on the details page: renters with a completed rental can publish a rating and comment, and the section shows the average score.
 - Stripe Checkout with server-calculated totals. Payments are confirmed both on the success page and through a signature-verified webhook; stock is decremented exactly once.
 - Payment success page with receipt, booking summary and processing/retry states.
 - Customer dashboard: My Rentals (cancel pending bookings), Favorites and Profile.
@@ -42,7 +43,8 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 - Framer Motion in the banner, featured equipment and category sections; reduced-motion support.
 - Light/dark theme, mobile navigation, dashboard drawer, toast notifications and SweetAlert confirmations.
 - Loading skeletons, route-level error boundaries and empty states throughout.
-- `robots` safeguards on private/payment pages; server-side rendering for all role-protected routes.
+- `robots` safeguards on private, auth and payment pages, plus generated `robots.txt` and `sitemap.xml` files that advertise only the public pages (listing details are login-gated).
+- Server-side rendering for all role-protected routes.
 
 ## Tech stack
 
@@ -59,7 +61,7 @@ src/
 │  ├─ login/, register/        Better Auth flows
 │  ├─ dashboard/               role groups for customer, owner and admin pages
 │  ├─ payment/success/         Stripe confirmation + receipt
-│  └─ api/                     Better Auth handler, backend JWT bridge, owner upgrade
+│  └─ api/                     Better Auth handler + backend JWT bridge
 ├─ components/                 layout, home, equipment, dashboard, auth, payment, contact
 ├─ hooks/                      use-api data fetching
 └─ lib/                        api clients, auth, roles, formatting, server guards
@@ -105,7 +107,7 @@ Open <http://localhost:3000>.
 
 ### 3. Seed demo data
 
-The seed script creates the demo accounts, 15 equipment listings (including two pending for moderation), six published reviews, a saved favorite and a few bookings/payments:
+The seed script creates the demo accounts, 15 equipment listings (including two pending for moderation), six published reviews, a saved favorite and a few bookings/payments (including one completed rental so the equipment review form can be tried out):
 
 ```bash
 npm run seed
@@ -127,7 +129,7 @@ The login page can fill any of these with one click.
 2. The browser calls `POST /api/backend-token`; the Next.js server verifies the Better Auth session and signs a short-lived JWT with the shared `JWT_SECRET`.
 3. `authFetch` sends that JWT to Express.
 4. Express `verifyToken` verifies the JWT, then re-reads the user from MongoDB so role changes and deletions apply immediately.
-5. Next.js route groups call `requireRole("customer" | "owner" | "admin")` server-side; Express routes apply `verifyRenter` / `verifyOwner` / `verifyAdmin`.
+5. Next.js route groups call `requireRole("customer" | "owner" | "admin")` server-side (re-reading the role from MongoDB); Express routes apply `verifyRenter` / `verifyOwner` / `verifyAdmin`.
 
 ## Stripe flow
 
