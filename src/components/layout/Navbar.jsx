@@ -45,18 +45,18 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
-      <div className="container-x flex h-[68px] items-center justify-between gap-4">
+    <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+      <div className="container-x flex h-[72px] items-center justify-between gap-4">
         <Logo />
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-0.5 rounded-full border border-border/70 bg-card/60 p-1 lg:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className={`relative px-3 py-2 text-[13px] font-medium transition-colors ${
+              className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors ${
                 isActive(link.href)
-                  ? "text-foreground after:absolute after:inset-x-3 after:-bottom-[15px] after:h-[2px] after:bg-primary"
+                  ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -147,9 +147,9 @@ export default function Navbar() {
               </Link>
               <Link
                 href="/register"
-                className="inline-flex h-9 items-center rounded-lg bg-primary px-4 text-[13px] font-semibold text-primary-foreground transition hover:bg-primary/90"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-[13px] font-semibold text-primary-foreground transition hover:opacity-90"
               >
-                Register
+                Get Started
               </Link>
             </div>
           )}
@@ -223,7 +223,7 @@ export default function Navbar() {
                     href="/register"
                     className="inline-flex h-10 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground"
                   >
-                    Register
+                    Get Started
                   </Link>
                 </div>
               )}
