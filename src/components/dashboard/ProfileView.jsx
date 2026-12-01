@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { BadgeCheck, Loader2, Mail, Save, ShieldCheck, UserRound, XCircle } from "lucide-react";
+import { BadgeCheck, Loader2, Mail, Save, ShieldCheck, Store, UserRound, XCircle } from "lucide-react";
 import { useApi } from "@/hooks/use-api";
 import { authFetch } from "@/lib/client-api";
 import { updateUser, useSession } from "@/lib/auth-client";
@@ -18,6 +18,7 @@ export default function ProfileView() {
   const { data: session, refetch: refetchSession } = useSession();
   const { data, loading, error, refetch } = useApi("/api/users/me");
   const [saving, setSaving] = useState(false);
+  const [upgrading, setUpgrading] = useState(false);
   const [form, setForm] = useState({ name: "", image: "", phone: "", address: "" });
 
   useEffect(() => {
@@ -32,6 +33,21 @@ export default function ProfileView() {
   }, [data]);
 
   const role = normalizeRole(data?.role || session?.user?.role);
+
+  const becomeOwner = async () => {
+    setUpgrading(true);
+    try {
+      await authFetch("/api/users/me/become-owner", { method: "PATCH" });
+      toast.success("Owner tools enabled. Taking you to your listings.");
+      refetchSession?.();
+      router.push("/dashboard/overview");
+      router.refresh();
+    } catch (err) {
+      toast.error(err.message || "Could not enable owner tools.");
+    } finally {
+      setUpgrading(false);
+    }
+  };
 
   const save = async (event) => {
     event.preventDefault();
@@ -215,10 +231,20 @@ export default function ProfileView() {
               <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-primary">Earn from your gear</p>
               <h2 className="mt-2 font-heading text-lg font-semibold">Want to list equipment?</h2>
               <p className="mt-1.5 max-w-md text-[11.5px] leading-5 text-muted-foreground">
-                Owner accounts can list equipment, manage rental requests and view earnings
-                analytics. Owner access is granted by a platform administrator — contact
-                support to request an upgrade.
+                Owner accounts can list equipment, approve rental requests and view earnings
+                analytics. Owner and renter are separate workspaces, so enabling owner tools
+                switches your dashboard to the listing side. Contact an admin if you need the
+                role reverted.
               </p>
+              <button
+                type="button"
+                onClick={becomeOwner}
+                disabled={upgrading}
+                className="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-[12px] font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
+              >
+                {upgrading ? <Loader2 className="size-3.5 animate-spin" /> : <Store className="size-3.5" />}
+                {upgrading ? "Enabling…" : "Enable owner tools"}
+              </button>
             </div>
           )}
         </div>
