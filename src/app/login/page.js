@@ -8,6 +8,7 @@ import LoginForm from "@/components/auth/LoginForm";
 export const metadata = {
   title: "Sign in",
   description: "Sign in to your RentForge account to manage rentals, favorites and equipment.",
+  robots: { index: false, follow: false },
 };
 
 export default async function LoginPage() {
