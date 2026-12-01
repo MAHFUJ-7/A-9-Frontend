@@ -28,6 +28,7 @@ import { formatCurrency, formatDate, rentalUnitLabel } from "@/lib/format";
 import { normalizeRole } from "@/lib/roles";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 import BookingDialog from "@/components/equipment/BookingDialog";
+import EquipmentReviews from "@/components/equipment/EquipmentReviews";
 
 function Spec({ label, value, icon: Icon }) {
   return (
@@ -291,6 +292,8 @@ export default function EquipmentDetails({ id, paymentCancelled = false }) {
                 </span>
               </div>
             </section>
+
+            <EquipmentReviews equipmentId={id} canWrite={role === "customer"} />
           </div>
 
           <aside className="lg:sticky lg:top-24">
