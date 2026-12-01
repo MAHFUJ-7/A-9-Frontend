@@ -11,7 +11,7 @@ function Stars({ rating = 5 }) {
       {[1, 2, 3, 4, 5].map((star) => (
         <Star
           key={star}
-          className={`size-3 ${star <= rating ? "fill-primary text-primary" : "text-border"}`}
+          className={`size-3 ${star <= rating ? "fill-amber-400 text-amber-400" : "text-border"}`}
         />
       ))}
     </div>

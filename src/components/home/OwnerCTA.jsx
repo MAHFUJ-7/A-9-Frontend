@@ -53,17 +53,18 @@ export default function OwnerCTA() {
               For equipment owners
             </p>
             <h2 className="display mt-4 max-w-lg text-3xl leading-[1.08] sm:text-[2.45rem]">
-              Your equipment could be earning while it sits.
+              Have Equipment <span className="lime-marker">Sitting Idle?</span>
             </h2>
             <p className="mt-4 max-w-md text-[13.5px] leading-6 text-muted-foreground">
-              List drills, cameras, tractors or event gear in minutes. We handle the
-              secure checkout and booking flow — you handle the handover.
+              Turn your unused equipment into an additional source of income.
+              List drills, cameras, tractors or event gear in minutes — we handle
+              the secure checkout and booking flow, you handle the handover.
             </p>
 
             <div className="mt-7 space-y-4">
               {BENEFITS.map((benefit) => (
                 <div key={benefit.title} className="flex gap-3">
-                  <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-border bg-secondary text-primary">
+                  <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-lime/40 bg-lime/15 text-lime-foreground dark:text-lime">
                     <benefit.icon className="size-4" />
                   </span>
                   <div>
@@ -77,9 +78,9 @@ export default function OwnerCTA() {
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 href="/register"
-                className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-[12.5px] font-semibold text-primary-foreground transition hover:bg-primary/90"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-lime px-4 text-[12.5px] font-bold text-lime-foreground transition hover:opacity-90"
               >
-                List your equipment <ArrowUpRight className="size-3.5" />
+                Start Renting Out <ArrowUpRight className="size-3.5" />
               </Link>
               <Link
                 href="/how-it-works"
