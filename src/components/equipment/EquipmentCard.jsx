@@ -30,9 +30,9 @@ export default function EquipmentCard({ item, href, footer }) {
           </span>
           <StatusBadge status={available ? "available" : "unavailable"} label={available ? "Available" : "Booked out"} />
         </div>
-        <span className="absolute bottom-3 left-3 rounded-md border border-white/15 bg-ink/85 px-2 py-1 font-mono text-[10px] text-white backdrop-blur">
+        <span className="absolute bottom-3 left-3 rounded-md bg-lime px-2 py-1 font-mono text-[10px] font-bold text-lime-foreground">
           {formatCurrency(item.price)}
-          <span className="text-white/50"> / {rentalUnitLabel(item.rentalType)}</span>
+          <span className="opacity-60"> / {rentalUnitLabel(item.rentalType)}</span>
         </span>
       </Link>
 
