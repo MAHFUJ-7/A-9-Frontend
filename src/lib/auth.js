@@ -65,6 +65,27 @@ export const auth = betterAuth({
     minPasswordLength: 6,
   },
   socialProviders,
+  advanced: {
+    ipAddress: {
+      // Vercel and Render both terminate TLS in front of the app, so the real
+      // client IP only exists in these headers. Without this, Better Auth
+      // cannot resolve a caller and rate-limits every visitor through one
+      // shared bucket, which shows up as 429s for unrelated users.
+      ipAddressHeaders: ["x-forwarded-for", "x-real-ip"],
+    },
+  },
+  rateLimit: {
+    enabled: true,
+    window: 60,
+    max: 120,
+    // The default sign-in rule allows only 3 attempts per 10 seconds, which a
+    // normal person can hit while retrying a typo. This keeps brute force slow
+    // without locking anyone out of their own demo account.
+    customRules: {
+      "/sign-in/*": { window: 60, max: 20 },
+      "/sign-up/*": { window: 60, max: 10 },
+    },
+  },
   user: {
     additionalFields: {
       role: {
