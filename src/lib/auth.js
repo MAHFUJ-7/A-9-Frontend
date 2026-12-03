@@ -22,16 +22,43 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
   };
 }
 
+/**
+ * Origins allowed to start an auth flow. Production should list the canonical
+ * app URL (plus any preview/staging domains) in BETTER_AUTH_TRUSTED_ORIGINS;
+ * every configured app URL is merged in so a single value cannot silently
+ * break sign-in. In development the usual localhost ports are added because
+ * the dev server and production server often run side by side.
+ */
+function buildTrustedOrigins() {
+  const configured = [
+    process.env.BETTER_AUTH_TRUSTED_ORIGINS,
+    process.env.BETTER_AUTH_URL,
+    process.env.NEXT_PUBLIC_BETTER_AUTH_URL,
+    process.env.NEXT_PUBLIC_APP_URL,
+  ]
+    .filter(Boolean)
+    .flatMap((value) => value.split(","))
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+
+  const origins = new Set(configured);
+
+  if (process.env.NODE_ENV !== "production") {
+    ["http://localhost:3000", "http://localhost:3100", "http://127.0.0.1:3000"].forEach(
+      (origin) => origins.add(origin),
+    );
+  }
+
+  return [...origins];
+}
+
 export const auth = betterAuth({
   baseURL:
     process.env.BETTER_AUTH_URL ||
     process.env.NEXT_PUBLIC_BETTER_AUTH_URL ||
     process.env.NEXT_PUBLIC_APP_URL ||
     "http://localhost:3000",
-  trustedOrigins: (process.env.BETTER_AUTH_TRUSTED_ORIGINS || process.env.BETTER_AUTH_URL || process.env.NEXT_PUBLIC_BETTER_AUTH_URL || "")
-    .split(",")
-    .map((o) => o.trim())
-    .filter(Boolean),
+  trustedOrigins: buildTrustedOrigins(),
   database: mongodbAdapter(db, { client, usePlural: true, transaction: false }),
   emailAndPassword: {
     enabled: true,
