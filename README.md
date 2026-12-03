@@ -48,9 +48,9 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 
 ## Tech stack
 
-**Front end:** Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, shadcn/base-nova, HeroUI, Framer Motion, Better Auth (MongoDB adapter), MongoDB driver, Recharts, SweetAlert2, react-toastify, lucide-react, react-icons, imgbb.
+**Front end:** Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, shadcn/base-nova, HeroUI, Framer Motion, Better Auth (MongoDB adapter), MongoDB driver, Recharts, SweetAlert2, Sonner, lucide-react, react-icons, imgbb.
 
-**Back end:** Node.js, Express 5, MongoDB driver, JWT (`jsonwebtoken`), Stripe, node-cron, cors, dotenv.
+**Back end:** Node.js, Express 5, MongoDB driver, JWT (`jsonwebtoken`), Stripe, cors, dotenv.
 
 ## Project structure
 
@@ -158,16 +158,23 @@ stripe listen --forward-to localhost:5000/api/payments/webhook
 
 ## Deployment
 
-### Front end (Vercel)
+Deploy the API first: the front end needs its URL, and the API needs the front-end URL for CORS. `front-end/vercel.json` and `backend/render.yaml` are included so both deploys are one click.
+
+### 1. Back end
+
+Deploy the Express API (Render, Railway, Fly.io or similar) with `MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `JWT_ISSUER`, `JWT_AUDIENCE`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLIENT_URL` and `NODE_ENV=production`. Confirm `GET /health` returns `{"ok":true}` before continuing. Register the production Stripe webhook at `https://<api-domain>/api/payments/webhook`.
+
+### 2. Front end (Vercel)
 
 1. Import the repository and set the root directory to the front-end package.
-2. Add every variable from the table above, using production values.
-3. Set `NEXT_PUBLIC_API_URL` to the deployed Express API and make sure the API's `CLIENT_URL` includes the Vercel domain.
-4. Deploy.
+2. Add every variable from the table above, using production values. At minimum: `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS`, `BETTER_AUTH_MONGODB_URI`, `BETTER_AUTH_DB_NAME`, `JWT_SECRET`, `JWT_ISSUER`, `JWT_AUDIENCE`.
+3. Set `NEXT_PUBLIC_API_URL` to the deployed API URL, and `NEXT_PUBLIC_APP_URL` / `BETTER_AUTH_URL` to the final Vercel domain.
+4. Add that same Vercel domain to the API's `CLIENT_URL` and to `BETTER_AUTH_TRUSTED_ORIGINS`.
+5. Deploy, then open `/login` and confirm a demo account signs in — `INVALID_ORIGIN` there means a URL above is stale.
 
-### Back end
+### 3. Demo data
 
-Deploy the Express API (Render, Railway, Fly.io or similar) with `MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLIENT_URL` and `NODE_ENV=production`. Register the production Stripe webhook at `https://<api-domain>/api/payments/webhook`.
+Run `npm run seed` from the front-end repository with the production `BETTER_AUTH_MONGODB_URI` in scope to create the demo accounts and listings.
 
 > Never commit `.env` files. Use `.env.example` as the template.
 
