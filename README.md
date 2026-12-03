@@ -39,7 +39,7 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 
 ### Design and UX
 
-- Warm-paper/ink/orange visual system with strong contrast, consistent spacing and reusable UI primitives.
+- Warm paper/ember/forge visual system with strong contrast, consistent spacing and reusable UI primitives.
 - Framer Motion in the banner, featured equipment and category sections; reduced-motion support.
 - Light/dark theme, mobile navigation, dashboard drawer, toast notifications and SweetAlert confirmations.
 - Loading skeletons, route-level error boundaries and empty states throughout.
@@ -90,6 +90,7 @@ cp .env.example .env.local
 | `NEXT_PUBLIC_API_URL` | yes | Express API base URL (no trailing slash) |
 | `BETTER_AUTH_SECRET` | yes | Long random secret used by Better Auth |
 | `BETTER_AUTH_URL` / `NEXT_PUBLIC_BETTER_AUTH_URL` | yes | Same origin as the app |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | no | Extra comma-separated origins allowed to start sign-in (Vercel previews, staging, a second port) |
 | `BETTER_AUTH_MONGODB_URI` | yes | MongoDB connection string |
 | `BETTER_AUTH_DB_NAME` | no | Defaults to `equipment-rental` |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | no | Enables Google sign-in |
