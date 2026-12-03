@@ -71,7 +71,7 @@ src/
 
 ### 1. Prerequisites
 
-- Node.js 20+
+- Node.js 22+ (a few Tailwind tooling dependencies require it)
 - A MongoDB database (Atlas or local)
 - A Stripe account with a test secret key
 - Optional: Google OAuth credentials and an imgbb API key
@@ -96,6 +96,7 @@ cp .env.example .env.local
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | no | Enables Google sign-in |
 | `NEXT_PUBLIC_IMGBB_API_KEY` | no | Enables image uploads (URLs always work) |
 | `JWT_SECRET` | yes | Must be identical to the Express API's `JWT_SECRET` |
+| `JWT_ISSUER` / `JWT_AUDIENCE` | yes | Must match the API's values (`rentforge:auth` / `rentforge:api`) or every API call returns 401 |
 
 Run the backend first (see its README), then:
 
