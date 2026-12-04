@@ -2,9 +2,24 @@
 
 RentForge is a full-stack equipment rental marketplace where people can rent professional gear from verified owners, and owners can list, approve and manage rentals from their own dashboard. Built with Next.js App Router, Better Auth, Tailwind/shadcn and Framer Motion on the front end, with an Express + MongoDB API and Stripe payments.
 
-**Live site:** _add the production URL after deployment_  
-**Backend API:** _add the deployed Express URL after deployment_  
-**Backend repository:** _add the backend GitHub URL after deployment_
+## Submission links
+
+| Item | URL |
+| --- | --- |
+| Live site (client) | _add the deployed Vercel URL, e.g. `https://rentforge.vercel.app`_ |
+| Backend API | _add the deployed Express URL, e.g. `https://rentforge-api.onrender.com`_ |
+| Front-end repository | _add the front-end GitHub URL_ |
+| Backend repository | _add the backend GitHub URL_ |
+
+> Replace the four values above before submitting — everything else in this README is final.
+
+**Demo accounts** (created by `npm run seed`)
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@rentforge.io` | `Admin@123` |
+| Owner | `owner@rentforge.io` | `Owner@123` |
+| Customer | `customer@rentforge.io` | `Customer@123` |
 
 ## Purpose
 
@@ -15,7 +30,7 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 ### Public experience
 
 - Animated home page with search, six featured approved listings, category browser, reviews, "how it works", owner CTA and FAQ sections.
-- Public catalogue with **server-side** search, category/rental-type/availability filters, sorting (newest, price, name A–Z / Z–A) and pagination.
+- Public catalogue with **server-side** search, category/rental-type/availability filters, **price range**, sorting (newest, price, name A–Z / Z–A) and pagination.
 - Responsive three-column equipment grid, purpose-built empty/error states and a custom 404 page.
 - About, How It Works and Contact pages.
 
@@ -33,9 +48,9 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 - Equipment reviews on the details page: renters with a completed rental can publish a rating and comment, and the section shows the average score.
 - Stripe Checkout with server-calculated totals. Payments are confirmed both on the success page and through a signature-verified webhook; stock is decremented exactly once.
 - Payment success page with receipt, booking summary and processing/retry states.
-- Customer dashboard: My Rentals (cancel pending bookings), Favorites and Profile.
-- Owner dashboard: overview with earnings/bookings charts, Add Equipment with imgbb uploads, My Equipment (edit/delete), My Equipment Rental approvals and My Profile.
-- Admin dashboard: overview analytics, All Users (role management and guarded deletion), All Equipment (approve/reject/delete), All Rentals and My Profile.
+- Customer dashboard: My Rentals (table with booking date, cancel pending bookings), Favorites (table with View Details + Remove) and Profile.
+- Owner dashboard: overview with earnings/bookings charts, Add Equipment with imgbb uploads, My Equipment (table with update/delete/preview), My Equipment Rental approvals and My Profile.
+- Admin dashboard: overview analytics, All Users (role management and guarded deletion), All Equipment (approve/reject/update/delete), All Rentals and My Profile.
 
 ### Design and UX
 
@@ -115,15 +130,7 @@ The seed script creates the demo accounts, 15 equipment listings (including two 
 npm run seed
 ```
 
-**Demo accounts**
-
-| Role | Email | Password |
-| --- | --- | --- |
-| Admin | `admin@rentforge.io` | `Admin@123` |
-| Owner | `owner@rentforge.io` | `Owner@123` |
-| Customer | `customer@rentforge.io` | `Customer@123` |
-
-The login page can fill any of these with one click.
+The login page can fill any of the demo accounts with one click.
 
 ## How authentication connects to the API
 
