@@ -8,6 +8,7 @@ import { CATEGORIES, CONDITIONS, RENTAL_TYPES } from "@/lib/categories";
 import { authFetch } from "@/lib/client-api";
 import PageHeader from "@/components/dashboard/PageHeader";
 import ImageUploader from "@/components/equipment/ImageUploader";
+import { BRAND_MUTED as COLOR_MUTED, BRAND_ORANGE as COLOR_BRAND } from "@/lib/colors";
 
 const initial = {
   name: "",
@@ -63,7 +64,7 @@ export default function AddEquipmentPage() {
         text: "An admin will review your equipment. Once approved, it appears in the public catalogue.",
         icon: "success",
         confirmButtonText: "Go to my equipment",
-        confirmButtonColor: "#b84e1a",
+        confirmButtonColor: COLOR_BRAND,
         background: "var(--card)",
         color: "var(--foreground)",
       });
@@ -274,7 +275,7 @@ export default function AddEquipmentPage() {
           </div>
 
           <div className="rounded-xl border border-border bg-ink p-5 text-white blueprint-inverse">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/40">Owner earnings</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/50">Owner earnings</p>
             <p className="mt-2 text-[12px] leading-5 text-white/60">
               You keep 100% of the rental rate in this demo. Payouts are recorded
               after Stripe confirms payment.

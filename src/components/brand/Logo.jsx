@@ -24,7 +24,7 @@ export default function Logo({ href = "/", dark = false, compact = false, classN
           <span
             className={cn(
               "mt-1 font-mono text-[8.5px] uppercase tracking-[0.26em]",
-              dark ? "text-white/45" : "text-muted-foreground",
+              dark ? "text-white/55" : "text-muted-foreground",
             )}
           >
             Equipment marketplace

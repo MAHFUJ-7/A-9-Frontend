@@ -89,7 +89,7 @@ function StepGrid({ steps, tone = "light" }) {
         >
           <span
             className={`absolute right-5 top-5 font-mono text-[10px] ${
-              tone === "dark" ? "text-white/25" : "text-muted-foreground/40"
+              tone === "dark" ? "text-white/50" : "text-muted-foreground"
             }`}
           >
             {step.note}
@@ -181,7 +181,7 @@ export default function HowItWorksPage() {
               approval, and your earnings are tracked automatically after payment.
             </p>
             <div className="mt-5 rounded-lg border border-white/12 p-4">
-              <p className="text-[11px] leading-5 text-white/45">
+              <p className="text-[11px] leading-5 text-white/55">
                 <span className="font-semibold text-white/80">Payouts:</span> this
                 demo records earnings from Stripe-confirmed payments. Production
                 payouts would be scheduled after the rental is completed.

@@ -3,16 +3,50 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, Eye, EyeOff, Loader2, LockKeyhole } from "lucide-react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Loader2,
+  LockKeyhole,
+  Package,
+  ShieldCheck,
+  ShoppingBag,
+} from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
 import { getBackendToken } from "@/lib/auth-token";
 
+/**
+ * Demo logins. Selecting a role fills the form, so a reviewer can get into any
+ * dashboard in one click while still being able to type other credentials.
+ */
 const DEMO_ACCOUNTS = [
-  { label: "Admin", email: "admin@rentforge.io", password: "Admin@123" },
-  { label: "Owner", email: "owner@rentforge.io", password: "Owner@123" },
-  { label: "Customer", email: "customer@rentforge.io", password: "Customer@123" },
+  {
+    role: "customer",
+    label: "Customer",
+    hint: "Rent gear",
+    icon: ShoppingBag,
+    email: "customer@rentforge.io",
+    password: "Customer@123",
+  },
+  {
+    role: "owner",
+    label: "Owner",
+    hint: "List gear",
+    icon: Package,
+    email: "owner@rentforge.io",
+    password: "Owner@123",
+  },
+  {
+    role: "admin",
+    label: "Admin",
+    hint: "Moderate",
+    icon: ShieldCheck,
+    email: "admin@rentforge.io",
+    password: "Admin@123",
+  },
 ];
 
 function safeCallback(value) {
@@ -25,6 +59,7 @@ export default function LoginForm() {
   const searchParams = useSearchParams();
   const callbackUrl = safeCallback(searchParams.get("callbackUrl"));
   const [form, setForm] = useState({ email: "", password: "", remember: true });
+  const [selectedRole, setSelectedRole] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -46,6 +81,8 @@ export default function LoginForm() {
       }
       await getBackendToken({ force: true }).catch(() => {});
       toast.success("Welcome back to RentForge.");
+      // /dashboard resolves the real role server-side, so a customer signing in
+      // from the owner panel still lands on the dashboard they can access.
       router.push(callbackUrl);
       router.refresh();
     } catch (err) {
@@ -66,8 +103,9 @@ export default function LoginForm() {
     }
   };
 
-  const fillDemo = (account) => {
-    setForm({ email: account.email, password: account.password });
+  const pickRole = (account) => {
+    setSelectedRole(account.role);
+    setForm((current) => ({ ...current, email: account.email, password: account.password }));
     setError("");
   };
 
@@ -76,7 +114,7 @@ export default function LoginForm() {
       <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-primary">Welcome back</p>
       <h1 className="display mt-2 text-[2rem] leading-none">Sign in to RentForge</h1>
       <p className="mt-2 text-[12.5px] leading-5 text-muted-foreground">
-        Access your rentals, favorites and owner tools from one dashboard.
+        Choose the account you want to explore, or sign in with your own details.
       </p>
 
       {error && (
@@ -85,7 +123,52 @@ export default function LoginForm() {
         </div>
       )}
 
-      <form onSubmit={submit} className="mt-6 space-y-4">
+      <fieldset className="mt-6">
+        <legend className="field-label">Sign in as</legend>
+        <div className="grid grid-cols-3 gap-2">
+          {DEMO_ACCOUNTS.map((account) => {
+            const active = selectedRole === account.role;
+            return (
+              <button
+                key={account.role}
+                type="button"
+                onClick={() => pickRole(account)}
+                aria-pressed={active}
+                className={`group relative flex flex-col items-center gap-1 rounded-lg border px-2 py-2.5 text-center transition ${
+                  active
+                    ? "border-primary bg-primary/10 text-primary"
+                    : "border-border bg-card text-foreground/75 hover:border-primary/45 hover:text-foreground"
+                }`}
+              >
+                <account.icon className="size-4" aria-hidden="true" />
+                <span className="text-[11.5px] font-semibold leading-none">{account.label}</span>
+                <span
+                  className={`font-mono text-[8px] uppercase tracking-[0.12em] ${
+                    active ? "text-primary/70" : "text-muted-foreground"
+                  }`}
+                >
+                  {account.hint}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
+          {selectedRole ? (
+            <>
+              Demo credentials filled in:{" "}
+              <span className="font-mono text-foreground/80">
+                {DEMO_ACCOUNTS.find((a) => a.role === selectedRole)?.email}
+              </span>{" "}
+              — submit below to open that dashboard.
+            </>
+          ) : (
+            "Pick a role to autofill its demo credentials, or type your own."
+          )}
+        </p>
+      </fieldset>
+
+      <form onSubmit={submit} className="mt-5 space-y-4">
         <label className="block">
           <span className="field-label">Email address</span>
           <input
@@ -93,7 +176,10 @@ export default function LoginForm() {
             required
             autoComplete="email"
             value={form.email}
-            onChange={(event) => setForm((current) => ({ ...current, email: event.target.value }))}
+            onChange={(event) => {
+              setForm((current) => ({ ...current, email: event.target.value }));
+              setSelectedRole(null);
+            }}
             placeholder="you@example.com"
             className="field-input"
           />
@@ -110,7 +196,10 @@ export default function LoginForm() {
               required
               autoComplete="current-password"
               value={form.password}
-              onChange={(event) => setForm((current) => ({ ...current, password: event.target.value }))}
+              onChange={(event) => {
+                setForm((current) => ({ ...current, password: event.target.value }));
+                setSelectedRole(null);
+              }}
               placeholder="Your password"
               className="field-input pr-10"
             />
@@ -169,29 +258,9 @@ export default function LoginForm() {
         </Link>
       </p>
 
-      <div className="mt-7 rounded-lg border border-dashed border-border bg-secondary/30 p-3.5">
-        <p className="font-mono text-[8.5px] uppercase tracking-[0.16em] text-muted-foreground">
-          Demo accounts · click to fill
-        </p>
-        <div className="mt-2.5 grid gap-1.5 sm:grid-cols-3">
-          {DEMO_ACCOUNTS.map((account) => (
-            <button
-              key={account.email}
-              type="button"
-              onClick={() => fillDemo(account)}
-              className="rounded-md border border-border bg-card px-2 py-1.5 text-left transition hover:border-primary/40 hover:text-primary"
-            >
-              <span className="block text-[10.5px] font-semibold">{account.label}</span>
-              <span className="mt-0.5 block truncate font-mono text-[8px] text-muted-foreground">
-                {account.email}
-              </span>
-            </button>
-          ))}
-        </div>
-        <p className="mt-2 text-[9.5px] leading-4 text-muted-foreground">
-          Run the seed script first. See the README for the exact credentials.
-        </p>
-      </div>
+      <p className="mt-4 text-center text-[9.5px] leading-4 text-muted-foreground">
+        Demo accounts need the seed script. See the README for the credentials.
+      </p>
     </div>
   );
 }

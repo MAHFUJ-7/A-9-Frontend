@@ -17,8 +17,8 @@ export default function GlobalError({ error, retry }) {
           minHeight: "100vh",
           display: "grid",
           placeItems: "center",
-          background: "#f5f1e8",
-          color: "#22252b",
+          background: "#0b0d0f",
+          color: "#f4f1ec",
           fontFamily: "system-ui, sans-serif",
           padding: "24px",
         }}
@@ -32,8 +32,8 @@ export default function GlobalError({ error, retry }) {
               display: "grid",
               placeItems: "center",
               borderRadius: 12,
-              background: "rgba(184,78,26,0.1)",
-              color: "#b84e1a",
+              background: "rgba(217,101,50,0.14)",
+              color: "#d96532",
             }}
           >
             <AlertTriangle size={24} />
@@ -41,7 +41,7 @@ export default function GlobalError({ error, retry }) {
           <h1 style={{ marginTop: 20, fontFamily: "Georgia, serif", fontSize: 28 }}>
             Something broke mid-rental.
           </h1>
-          <p style={{ marginTop: 10, lineHeight: 1.7, color: "#6b6b6b", fontSize: 14 }}>
+          <p style={{ marginTop: 10, lineHeight: 1.7, color: "#a9a49c", fontSize: 14 }}>
             An unexpected error interrupted this page. Reloading usually fixes it.
             If it keeps happening, email hello@rentforge.io and we&apos;ll jump in.
           </p>
@@ -57,8 +57,8 @@ export default function GlobalError({ error, retry }) {
                 padding: "0 16px",
                 border: 0,
                 borderRadius: 8,
-                background: "#b84e1a",
-                color: "#fff",
+                background: "#d96532",
+                color: "#0b0d0f",
                 fontWeight: 600,
                 cursor: "pointer",
               }}
@@ -73,9 +73,9 @@ export default function GlobalError({ error, retry }) {
                 gap: 6,
                 height: 40,
                 padding: "0 16px",
-                border: "1px solid #d8d2c6",
+                border: "1px solid rgba(244,241,236,0.18)",
                 borderRadius: 8,
-                color: "#22252b",
+                color: "#f4f1ec",
                 textDecoration: "none",
                 fontWeight: 600,
               }}

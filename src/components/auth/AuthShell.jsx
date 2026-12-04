@@ -33,7 +33,7 @@ export default function AuthShell({ children, eyebrow = "Account" }) {
                 </span>
                 <div>
                   <p className="text-[12px] font-semibold">{item.title}</p>
-                  <p className="mt-0.5 text-[10.5px] leading-4 text-white/40">{item.text}</p>
+                  <p className="mt-0.5 text-[10.5px] leading-4 text-white/50">{item.text}</p>
                 </div>
               </div>
             ))}
@@ -44,7 +44,7 @@ export default function AuthShell({ children, eyebrow = "Account" }) {
               &ldquo;We rented a full camera kit for a three-day shoot. Booked it in
               four minutes, picked it up the next morning.&rdquo;
             </p>
-            <p className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.16em] text-white/30">
+            <p className="mt-2 font-mono text-[8.5px] uppercase tracking-[0.16em] text-white/50">
               Ayesha R. · Event planner
             </p>
           </div>

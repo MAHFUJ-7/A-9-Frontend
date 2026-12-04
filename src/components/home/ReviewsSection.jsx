@@ -38,11 +38,11 @@ export default function ReviewsSection({ reviews = [] }) {
           className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-ink p-7 text-white blueprint-inverse"
         >
           <div>
-            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/40">Renter satisfaction</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50">Renter satisfaction</p>
             <p className="mt-6 font-heading text-6xl font-semibold tracking-[-0.05em]">4.9</p>
             <div className="mt-3 flex items-center gap-2">
               <Stars rating={5} />
-              <span className="text-[11px] text-white/45">from 132 verified rentals</span>
+              <span className="text-[11px] text-white/55">from 132 verified rentals</span>
             </div>
             <p className="mt-6 max-w-xs text-[13px] leading-6 text-white/55">
               Owners respond fast, listings match reality, and payment sits safely
@@ -58,7 +58,7 @@ export default function ReviewsSection({ reviews = [] }) {
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="font-heading text-lg font-semibold">{stat.value}</p>
-                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-white/35">{stat.label}</p>
+                  <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-white/50">{stat.label}</p>
                 </div>
               ))}
             </div>

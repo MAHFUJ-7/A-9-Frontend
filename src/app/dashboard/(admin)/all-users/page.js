@@ -19,6 +19,7 @@ import { formatDate, initials } from "@/lib/format";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/ui-bits/StatCard";
 import EmptyState from "@/components/ui-bits/EmptyState";
+import { BRAND_MUTED as COLOR_MUTED, BRAND_ORANGE as COLOR_BRAND } from "@/lib/colors";
 
 const ROLES = ["customer", "owner", "admin"];
 
@@ -72,8 +73,8 @@ export default function AllUsersPage() {
       showCancelButton: true,
       confirmButtonText: "Delete account",
       cancelButtonText: "Keep account",
-      confirmButtonColor: "#b84e1a",
-      cancelButtonColor: "#6b6b6b",
+      confirmButtonColor: COLOR_BRAND,
+      cancelButtonColor: COLOR_MUTED,
       background: "var(--card)",
       color: "var(--foreground)",
     });

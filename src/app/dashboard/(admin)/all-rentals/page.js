@@ -19,6 +19,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/ui-bits/StatCard";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 import EmptyState from "@/components/ui-bits/EmptyState";
+import { BRAND_MUTED as COLOR_MUTED, BRAND_ORANGE as COLOR_BRAND } from "@/lib/colors";
 
 const TABS = ["all", "pending", "confirmed", "completed", "cancelled"];
 const STATUSES = ["pending", "confirmed", "completed", "cancelled"];
@@ -80,8 +81,8 @@ export default function AllRentalsPage() {
       showCancelButton: true,
       confirmButtonText: "Delete booking",
       cancelButtonText: "Keep it",
-      confirmButtonColor: "#b84e1a",
-      cancelButtonColor: "#6b6b6b",
+      confirmButtonColor: COLOR_BRAND,
+      cancelButtonColor: COLOR_MUTED,
       background: "var(--card)",
       color: "var(--foreground)",
     });

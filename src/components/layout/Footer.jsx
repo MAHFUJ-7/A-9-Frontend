@@ -57,7 +57,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">Explore</h2>
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">Explore</h2>
           <div className="mt-4 flex flex-col gap-2.5">
             {EXPLORE.map((link) => (
               <Link key={link.href} href={link.href} className="text-[13px] text-white/65 transition hover:text-lime">
@@ -68,7 +68,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">Categories</h2>
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">Categories</h2>
           <div className="mt-4 flex flex-col gap-2.5">
             {CATEGORIES.map((cat) => (
               <Link
@@ -83,7 +83,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">Account</h2>
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">Account</h2>
           <div className="mt-4 flex flex-col gap-2.5">
             {ACCOUNT.map((link) => (
               <Link key={link.href} href={link.href} className="text-[13px] text-white/65 transition hover:text-lime">
@@ -94,7 +94,7 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/40">Get in touch</h2>
+          <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">Get in touch</h2>
           <div className="mt-4 space-y-3 text-[13px] text-white/65">
             <p className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 size-3.5 shrink-0 text-lime" />
@@ -119,7 +119,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-5 text-[11.5px] text-white/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container-x flex flex-col gap-2 py-5 text-[11.5px] text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} RentForge. Built for the people who build things.</p>
           <p className="font-mono uppercase tracking-[0.18em]">Rent Smarter. Build Bigger.</p>
         </div>

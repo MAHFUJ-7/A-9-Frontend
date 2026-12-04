@@ -13,7 +13,7 @@ export default function StatCard({ label, value, hint, icon: Icon, tone = "defau
         <p
           className={cn(
             "font-mono text-[10px] uppercase tracking-[0.18em]",
-            tone === "dark" ? "text-white/45" : "text-muted-foreground",
+            tone === "dark" ? "text-white/55" : "text-muted-foreground",
           )}
         >
           {label}
@@ -36,7 +36,7 @@ export default function StatCard({ label, value, hint, icon: Icon, tone = "defau
         <p
           className={cn(
             "mt-1 text-[11.5px]",
-            tone === "dark" ? "text-white/40" : "text-muted-foreground",
+            tone === "dark" ? "text-white/50" : "text-muted-foreground",
           )}
         >
           {hint}

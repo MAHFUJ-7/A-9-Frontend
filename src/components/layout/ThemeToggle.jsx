@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 
 export default function ThemeToggle({ className = "" }) {
-  const [dark, setDark] = useState(false);
+  // Dark is the default, so the toggle starts in the dark state and only flips
+  // once the inline theme script has confirmed what the visitor chose.
+  const [dark, setDark] = useState(true);
 
   useEffect(() => {
     setDark(document.documentElement.classList.contains("dark"));

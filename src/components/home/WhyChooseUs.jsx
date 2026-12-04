@@ -55,7 +55,7 @@ export default function WhyChooseUs() {
         <div className="grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
           {FEATURES.map((feature) => (
             <div key={feature.title} className="relative bg-card p-6">
-              <span className="absolute right-5 top-5 font-mono text-[10px] text-muted-foreground/40">
+              <span className="absolute right-5 top-5 font-mono text-[10px] text-muted-foreground">
                 {feature.note}
               </span>
               <span className="grid size-10 place-items-center rounded-lg border border-border bg-secondary text-primary">

@@ -20,6 +20,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/ui-bits/StatCard";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 import EmptyState, { EmptyStateLink } from "@/components/ui-bits/EmptyState";
+import { BRAND_MUTED as COLOR_MUTED, BRAND_ORANGE as COLOR_BRAND } from "@/lib/colors";
 
 export default function MyRentalsPage() {
   const { data, loading, error, refetch } = useApi("/api/bookings/my");
@@ -40,8 +41,8 @@ export default function MyRentalsPage() {
       showCancelButton: true,
       confirmButtonText: "Yes, cancel it",
       cancelButtonText: "Keep booking",
-      confirmButtonColor: "#b84e1a",
-      cancelButtonColor: "#6b6b6b",
+      confirmButtonColor: COLOR_BRAND,
+      cancelButtonColor: COLOR_MUTED,
       background: "var(--card)",
       color: "var(--foreground)",
     });

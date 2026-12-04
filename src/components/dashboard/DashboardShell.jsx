@@ -83,11 +83,11 @@ export default function DashboardShell({ user, role, children }) {
           <div className="sticky top-24 space-y-3">
             <div className="overflow-hidden rounded-xl border border-border bg-card">
               <div className="border-b border-border bg-ink px-4 py-4 text-white blueprint-inverse">
-                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/40">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/50">
                   Workspace
                 </p>
                 <p className="mt-1.5 font-heading text-[15px] font-semibold">{ROLE_LABELS[role]}</p>
-                <p className="mt-1 text-[11px] leading-4 text-white/45">{ROLE_DESCRIPTIONS[role]}</p>
+                <p className="mt-1 text-[11px] leading-4 text-white/55">{ROLE_DESCRIPTIONS[role]}</p>
               </div>
               <div className="flex items-center gap-2.5 px-3 py-3">
                 <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-primary/15 font-heading text-sm font-bold text-primary">

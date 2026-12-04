@@ -32,14 +32,19 @@ export const metadata = {
     "Rent professional equipment from verified owners — construction, photography, agriculture, vehicles, electronics and event gear. Transparent pricing, secure checkout.",
 };
 
-const themeInit = `(function(){try{var t=localStorage.getItem("rentforge-theme");if(t==="dark"){document.documentElement.classList.add("dark")}}catch(e){}})();`;
+/**
+ * Dark is the default look (graphite canvas). The inline script removes the
+ * class before first paint only when a visitor explicitly chose light, so the
+ * page never flashes the wrong theme on reload.
+ */
+const themeInit = `(function(){try{if(localStorage.getItem("rentforge-theme")==="light"){document.documentElement.classList.remove("dark")}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${manrope.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`dark ${inter.variable} ${manrope.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background">
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />

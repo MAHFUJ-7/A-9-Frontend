@@ -3,16 +3,36 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, Eye, EyeOff, Loader2, UserPlus, X } from "lucide-react";
+import { ArrowRight, Check, Eye, EyeOff, Loader2, Package, ShoppingBag, UserPlus, X } from "lucide-react";
 import { FcGoogle } from "react-icons/fc";
 import { toast } from "sonner";
 import { signIn, signUp } from "@/lib/auth-client";
 import { getBackendToken } from "@/lib/auth-token";
+import { authFetch } from "@/lib/client-api";
 
 const rules = [
   { key: "length", label: "At least 6 characters", test: (value) => value.length >= 6 },
   { key: "upper", label: "One uppercase letter", test: (value) => /[A-Z]/.test(value) },
   { key: "lower", label: "One lowercase letter", test: (value) => /[a-z]/.test(value) },
+];
+
+/**
+ * Only customers and owners can self-register. Admin accounts are promoted by
+ * an existing admin, which is why admin is not offered here.
+ */
+const ACCOUNT_TYPES = [
+  {
+    role: "customer",
+    label: "Customer",
+    hint: "Rent equipment",
+    icon: ShoppingBag,
+  },
+  {
+    role: "owner",
+    label: "Owner",
+    hint: "List my gear",
+    icon: Package,
+  },
 ];
 
 export default function RegisterForm() {
@@ -25,6 +45,7 @@ export default function RegisterForm() {
     confirm: "",
     terms: false,
   });
+  const [accountType, setAccountType] = useState("customer");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -70,10 +91,22 @@ export default function RegisterForm() {
         return;
       }
 
-      toast.success("Account created. Welcome to RentForge.");
+      // Better Auth always creates `customer` (role is not a client-settable
+      // field). Owners then use the supported promotion endpoint, so a buyer
+      // can never self-assign admin.
+      if (accountType === "owner") {
+        await getBackendToken({ force: true }).catch(() => {});
+        await authFetch("/api/users/me/become-owner", { method: "PATCH" }).catch(() => {});
+      }
+
+      toast.success(
+        accountType === "owner"
+          ? "Owner account created. Add your first listing."
+          : "Account created. Welcome to RentForge.",
+      );
 
       await getBackendToken({ force: true }).catch(() => {});
-      router.push("/dashboard");
+      router.push(accountType === "owner" ? "/dashboard/my-equipment" : "/dashboard/my-rentals");
       router.refresh();
     } catch (err) {
       setError(err.message || "Could not create your account.");
@@ -98,7 +131,7 @@ export default function RegisterForm() {
       <p className="font-mono text-[9.5px] uppercase tracking-[0.2em] text-primary">Create account</p>
       <h1 className="display mt-2 text-[2rem] leading-none">Join RentForge</h1>
       <p className="mt-2 text-[12.5px] leading-5 text-muted-foreground">
-        Create your customer account to browse, book and manage rentals.
+        Rent equipment as a customer, or list your own gear as an owner.
       </p>
 
       {error && (
@@ -107,7 +140,55 @@ export default function RegisterForm() {
         </div>
       )}
 
-      <form onSubmit={submit} className="mt-6 space-y-3.5">
+      <fieldset className="mt-5">
+        <legend className="field-label">I want to join as</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {ACCOUNT_TYPES.map((type) => {
+            const active = accountType === type.role;
+            return (
+              <button
+                key={type.role}
+                type="button"
+                onClick={() => setAccountType(type.role)}
+                aria-pressed={active}
+                className={`group flex items-start gap-2.5 rounded-lg border px-3 py-2.5 text-left transition ${
+                  active
+                    ? "border-primary bg-primary/10"
+                    : "border-border bg-card hover:border-primary/45"
+                }`}
+              >
+                <span
+                  className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-md ${
+                    active ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground/60"
+                  }`}
+                >
+                  <type.icon className="size-3.5" aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <span
+                    className={`block text-[12px] font-semibold leading-none ${
+                      active ? "text-primary" : "text-foreground"
+                    }`}
+                  >
+                    {type.label}
+                  </span>
+                  <span className="mt-1 block text-[10px] leading-3.5 text-muted-foreground">
+                    {type.hint}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-[10px] leading-4 text-muted-foreground">
+          {accountType === "owner"
+            ? "Owner accounts can list equipment and manage incoming rentals."
+            : "Customer accounts can book equipment and save favorites."}{" "}
+          Admin access is granted by an existing admin.
+        </p>
+      </fieldset>
+
+      <form onSubmit={submit} className="mt-4 space-y-3.5">
         <label className="block">
           <span className="field-label">Full name</span>
           <input
@@ -222,7 +303,11 @@ export default function RegisterForm() {
           className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-primary text-[13px] font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
         >
           {loading ? <Loader2 className="size-4 animate-spin" /> : <UserPlus className="size-4" />}
-          {loading ? "Creating account…" : "Create account"}
+          {loading
+            ? "Creating account…"
+            : accountType === "owner"
+              ? "Create owner account"
+              : "Create customer account"}
           {!loading && <ArrowRight className="size-3.5" />}
         </button>
       </form>

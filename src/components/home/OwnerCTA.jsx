@@ -37,11 +37,11 @@ export default function OwnerCTA() {
               <div className="mt-2 flex items-end justify-between gap-4">
                 <div>
                   <p className="font-heading text-xl font-semibold">$2,840</p>
-                  <p className="mt-0.5 text-[10px] text-white/45">earned this month</p>
+                  <p className="mt-0.5 text-[10px] text-white/55">earned this month</p>
                 </div>
                 <div className="text-right">
                   <p className="font-heading text-xl font-semibold">12</p>
-                  <p className="mt-0.5 text-[10px] text-white/45">active rentals</p>
+                  <p className="mt-0.5 text-[10px] text-white/55">active rentals</p>
                 </div>
               </div>
             </div>

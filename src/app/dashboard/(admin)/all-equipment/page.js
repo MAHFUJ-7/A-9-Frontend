@@ -23,6 +23,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/ui-bits/StatCard";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 import EmptyState from "@/components/ui-bits/EmptyState";
+import { BRAND_MUTED as COLOR_MUTED, BRAND_ORANGE as COLOR_BRAND } from "@/lib/colors";
 
 const TABS = ["all", "pending", "approved", "rejected"];
 
@@ -62,8 +63,8 @@ export default function AllEquipmentPage() {
         showCancelButton: true,
         confirmButtonText: "Reject listing",
         cancelButtonText: "Keep it",
-        confirmButtonColor: "#b84e1a",
-        cancelButtonColor: "#6b6b6b",
+        confirmButtonColor: COLOR_BRAND,
+        cancelButtonColor: COLOR_MUTED,
         background: "var(--card)",
         color: "var(--foreground)",
       });
@@ -94,8 +95,8 @@ export default function AllEquipmentPage() {
       showCancelButton: true,
       confirmButtonText: "Delete listing",
       cancelButtonText: "Keep it",
-      confirmButtonColor: "#b84e1a",
-      cancelButtonColor: "#6b6b6b",
+      confirmButtonColor: COLOR_BRAND,
+      cancelButtonColor: COLOR_MUTED,
       background: "var(--card)",
       color: "var(--foreground)",
     });
