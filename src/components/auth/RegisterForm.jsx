@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { signIn, signUp } from "@/lib/auth-client";
 import { getBackendToken } from "@/lib/auth-token";
 import { authFetch } from "@/lib/client-api";
+import ImageUploader from "@/components/equipment/ImageUploader";
 
 const rules = [
   { key: "length", label: "At least 6 characters", test: (value) => value.length >= 6 },
@@ -214,18 +215,12 @@ export default function RegisterForm() {
           />
         </label>
 
-        <label className="block">
-          <span className="field-label">
-            Photo URL <span className="text-[10px] font-normal text-muted-foreground">(optional)</span>
-          </span>
-          <input
-            type="url"
-            value={form.image}
-            onChange={(event) => update("image", event.target.value)}
-            placeholder="https://example.com/avatar.jpg"
-            className="field-input"
-          />
-        </label>
+        <ImageUploader
+          variant="avatar"
+          label="Photo (optional)"
+          value={form.image}
+          onChange={(value) => update("image", value)}
+        />
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block">

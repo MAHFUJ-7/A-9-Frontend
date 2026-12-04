@@ -36,7 +36,7 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 
 ### Authentication and roles
 
-- Email/password registration (name, email, photo URL, password) with uppercase, lowercase and 6+ character rules, plus optional Google sign-in.
+- Email/password registration (name, email, photo URL **or imgbb upload**, password) with uppercase, lowercase and 6+ character rules, plus optional Google sign-in.
 - Better Auth with the MongoDB adapter, secure session cookies and a server-side JWT bridge to the Express API.
 - Three roles: `customer` (default), `owner` and `admin`, enforced in the UI, in Next.js route groups and by Express middleware (`verifyToken`, `verifyRenter`, `verifyOwner`, `verifyAdmin`).
 - Customers can safely enable owner tools from their profile (`PATCH /api/users/me/become-owner`); the role is re-read from MongoDB, so the owner workspace is available immediately (owner and renter dashboards are separate workspaces). Admin role changes take effect immediately too because both apps resolve roles from the database on every request.

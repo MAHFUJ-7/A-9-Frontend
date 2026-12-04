@@ -166,6 +166,7 @@ export default function ProfileView() {
 
             <div className="mt-4 space-y-4">
               <ImageUploader
+                variant="avatar"
                 value={form.image}
                 onChange={(value) => setForm((current) => ({ ...current, image: value }))}
                 label="Profile photo"

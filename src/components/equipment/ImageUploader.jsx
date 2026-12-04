@@ -4,10 +4,22 @@ import { useRef, useState } from "react";
 import { ImagePlus, Link2, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
-export default function ImageUploader({ value, onChange, label = "Equipment photo" }) {
+/**
+ * imgbb-backed image picker with a URL fallback.
+ *
+ * `variant="avatar"` renders a compact square preview for profile photos;
+ * the default variant is the wide 16:9 equipment preview.
+ */
+export default function ImageUploader({
+  value,
+  onChange,
+  label = "Equipment photo",
+  variant = "default",
+}) {
   const inputRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [urlValue, setUrlValue] = useState("");
+  const isAvatar = variant === "avatar";
 
   const upload = async (file) => {
     const key = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
@@ -57,6 +69,93 @@ export default function ImageUploader({ value, onChange, label = "Equipment phot
     setUrlValue("");
   };
 
+  const fileInput = (
+    <input
+      ref={inputRef}
+      type="file"
+      accept="image/*"
+      className="hidden"
+      onChange={(event) => {
+        const file = event.target.files?.[0];
+        if (file) upload(file);
+      }}
+    />
+  );
+
+  const urlField = (
+    <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md border border-input bg-background px-2">
+      <Link2 className="size-3.5 shrink-0 text-muted-foreground" />
+      <input
+        value={urlValue}
+        onChange={(event) => setUrlValue(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            applyUrl();
+          }
+        }}
+        placeholder="https://images.example.com/photo.jpg"
+        className="h-8 min-w-0 flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/60"
+      />
+      <button
+        type="button"
+        onClick={applyUrl}
+        className="shrink-0 text-[11px] font-semibold text-primary hover:underline"
+      >
+        Use
+      </button>
+    </div>
+  );
+
+  if (isAvatar) {
+    return (
+      <div>
+        <span className="field-label">{label}</span>
+        <div className="flex items-center gap-3 rounded-lg border border-border bg-card p-2.5">
+          <div className="relative grid size-14 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary/60">
+            {value ? (
+              <>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={value} alt="Profile preview" className="size-full object-cover" />
+                <button
+                  type="button"
+                  onClick={() => onChange("")}
+                  className="absolute right-0.5 top-0.5 grid size-5 place-items-center rounded bg-ink/80 text-white transition hover:bg-destructive"
+                  aria-label="Remove photo"
+                >
+                  <X className="size-3" />
+                </button>
+              </>
+            ) : (
+              <ImagePlus className="size-5 text-muted-foreground" />
+            )}
+            {uploading && (
+              <div className="absolute inset-0 grid place-items-center bg-ink/60">
+                <Loader2 className="size-4 animate-spin text-white" />
+              </div>
+            )}
+          </div>
+
+          <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={uploading}
+                onClick={() => inputRef.current?.click()}
+                className="inline-flex h-7 shrink-0 items-center gap-1 rounded-md border border-border px-2 text-[11px] font-medium transition hover:border-primary/40 hover:text-primary disabled:opacity-60"
+              >
+                <ImagePlus className="size-3" /> Upload
+              </button>
+              <span className="truncate text-[10px] text-muted-foreground">or paste a URL</span>
+            </div>
+            {urlField}
+          </div>
+        </div>
+        {fileInput}
+      </div>
+    );
+  }
+
   return (
     <div>
       <span className="field-label">{label}</span>
@@ -96,39 +195,9 @@ export default function ImageUploader({ value, onChange, label = "Equipment phot
           >
             <ImagePlus className="size-3.5" /> Choose file
           </button>
-          <div className="flex min-w-0 flex-1 items-center gap-1.5 rounded-md border border-input bg-background px-2">
-            <Link2 className="size-3.5 shrink-0 text-muted-foreground" />
-            <input
-              value={urlValue}
-              onChange={(event) => setUrlValue(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter") {
-                  event.preventDefault();
-                  applyUrl();
-                }
-              }}
-              placeholder="https://images.example.com/photo.jpg"
-              className="h-8 min-w-0 flex-1 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/60"
-            />
-            <button
-              type="button"
-              onClick={applyUrl}
-              className="shrink-0 text-[11px] font-semibold text-primary hover:underline"
-            >
-              Use
-            </button>
-          </div>
+          {urlField}
         </div>
-        <input
-          ref={inputRef}
-          type="file"
-          accept="image/*"
-          className="hidden"
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            if (file) upload(file);
-          }}
-        />
+        {fileInput}
       </div>
     </div>
   );
