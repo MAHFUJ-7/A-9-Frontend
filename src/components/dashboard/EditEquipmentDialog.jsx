@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Loader2, Save, X } from "lucide-react";
 import { toast } from "sonner";
-import { CONDITIONS, RENTAL_TYPES } from "@/lib/categories";
+import { CATEGORIES, CONDITIONS, RENTAL_TYPES } from "@/lib/categories";
 import { authFetch } from "@/lib/client-api";
 
-export default function EditEquipmentDialog({ open, onClose, item, onSaved }) {
+const STATUSES = ["pending", "approved", "rejected"];
+
+export default function EditEquipmentDialog({ open, onClose, item, onSaved, canModerate = false }) {
   const [form, setForm] = useState(null);
   const [saving, setSaving] = useState(false);
 
@@ -19,9 +21,14 @@ export default function EditEquipmentDialog({ open, onClose, item, onSaved }) {
         quantity: String(item.quantity ?? 1),
         rentalType: item.rentalType || "daily",
         condition: item.condition || "Excellent",
+        category: item.category || "",
         location: item.location || "",
         description: item.description || "",
         terms: item.terms || "",
+        brand: item.brand || "",
+        model: item.model || "",
+        image: item.image || "",
+        status: item.status || "pending",
       });
     }
   }, [item]);
@@ -29,14 +36,10 @@ export default function EditEquipmentDialog({ open, onClose, item, onSaved }) {
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
+      if (event.key === "Escape") onClose?.();
     };
-    document.addEventListener("keydown", onKeyDown);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = "";
-    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open, onClose]);
 
   if (!form) return null;
@@ -55,13 +58,16 @@ export default function EditEquipmentDialog({ open, onClose, item, onSaved }) {
     }
     setSaving(true);
     try {
+      const payload = {
+        ...form,
+        price: Number(form.price),
+        quantity: Number(form.quantity),
+      };
+      // Only admins may change the moderation status; owners resubmit by editing.
+      if (!canModerate) delete payload.status;
       await authFetch(`/api/equipment/${item.id}`, {
         method: "PATCH",
-        body: JSON.stringify({
-          ...form,
-          price: Number(form.price),
-          quantity: Number(form.quantity),
-        }),
+        body: JSON.stringify(payload),
       });
       toast.success("Listing updated.");
       onSaved?.();
@@ -97,7 +103,9 @@ export default function EditEquipmentDialog({ open, onClose, item, onSaved }) {
           >
             <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-border bg-card/95 px-5 py-4 backdrop-blur">
               <div>
-                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">Edit listing</p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-primary">
+                  {canModerate ? "Moderate listing" : "Edit listing"}
+                </p>
                 <h2 className="mt-1 font-heading text-lg font-semibold">{item.name}</h2>
               </div>
               <button
@@ -111,7 +119,7 @@ export default function EditEquipmentDialog({ open, onClose, item, onSaved }) {
             </div>
 
             <form onSubmit={submit} className="space-y-4 p-5">
-              {item.status === "rejected" && (
+              {!canModerate && item.status === "rejected" && (
                 <div className="rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-700 dark:text-amber-400">
                   Saving this listing resubmits it for admin approval.
                 </div>
@@ -180,7 +188,64 @@ export default function EditEquipmentDialog({ open, onClose, item, onSaved }) {
                     ))}
                   </select>
                 </label>
+                <label>
+                  <span className="field-label">Category</span>
+                  <select
+                    value={form.category}
+                    onChange={(event) => update("category", event.target.value)}
+                    className="field-input"
+                  >
+                    <option value="">Select category</option>
+                    {CATEGORIES.map((category) => (
+                      <option key={category.name} value={category.name}>
+                        {category.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {canModerate && (
+                  <label>
+                    <span className="field-label">Status</span>
+                    <select
+                      value={form.status}
+                      onChange={(event) => update("status", event.target.value)}
+                      className="field-input capitalize"
+                    >
+                      {STATUSES.map((status) => (
+                        <option key={status} value={status} className="capitalize">
+                          {status}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                <label>
+                  <span className="field-label">Brand</span>
+                  <input
+                    value={form.brand}
+                    onChange={(event) => update("brand", event.target.value)}
+                    className="field-input"
+                  />
+                </label>
+                <label>
+                  <span className="field-label">Model</span>
+                  <input
+                    value={form.model}
+                    onChange={(event) => update("model", event.target.value)}
+                    className="field-input"
+                  />
+                </label>
               </div>
+
+              <label className="block">
+                <span className="field-label">Image URL</span>
+                <input
+                  value={form.image}
+                  onChange={(event) => update("image", event.target.value)}
+                  placeholder="https://…"
+                  className="field-input"
+                />
+              </label>
 
               <label className="block">
                 <span className="field-label">Location</span>

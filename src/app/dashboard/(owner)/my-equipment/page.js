@@ -119,9 +119,9 @@ export default function MyEquipmentPage() {
       </div>
 
       {loading ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-72 animate-pulse rounded-xl border border-border bg-card" />
+        <div className="space-y-2 rounded-xl border border-border bg-card p-4">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div key={index} className="h-14 animate-pulse rounded-lg bg-secondary" />
           ))}
         </div>
       ) : error ? (
@@ -151,71 +151,84 @@ export default function MyEquipmentPage() {
           action={items.length === 0 ? <EmptyStateLink href="/dashboard/add-equipment">Add equipment</EmptyStateLink> : null}
         />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {visible.map((item) => (
-            <article key={item.id} className="overflow-hidden rounded-xl border border-border bg-card">
-              <div className="relative aspect-[16/10] bg-secondary">
-                {item.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.image} alt="" className="size-full object-cover" />
-                ) : (
-                  <span className="grid size-full place-items-center text-muted-foreground">
-                    <ImageOff className="size-7" />
-                  </span>
-                )}
-                <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-                  <span className="rounded-md bg-ink/85 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.12em] text-white backdrop-blur">
-                    {categoryShortName(item.category)}
-                  </span>
-                  <StatusBadge status={item.status} />
-                </div>
-              </div>
-              <div className="p-4">
-                <h2 className="line-clamp-1 font-heading text-[14.5px] font-semibold">{item.name}</h2>
-                <p className="mt-1 text-[10.5px] text-muted-foreground">
-                  {item.location} · {item.quantity} unit(s)
-                </p>
-                <div className="mt-3 flex items-end justify-between gap-2 border-t border-border pt-3">
-                  <div>
-                    <p className="font-heading text-[16px] font-semibold">{formatCurrency(item.price)}</p>
-                    <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted-foreground">
-                      per {rentalUnitLabel(item.rentalType)}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Link
-                      href={`/equipment/${item.id}`}
-                      className="grid size-8 place-items-center rounded-lg border border-border text-muted-foreground transition hover:border-primary/40 hover:text-primary"
-                      aria-label="Preview listing"
-                    >
-                      <ArrowUpRight className="size-3.5" />
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => setEditing(item)}
-                      className="grid size-8 place-items-center rounded-lg border border-border text-muted-foreground transition hover:border-primary/40 hover:text-primary"
-                      aria-label="Edit listing"
-                    >
-                      <Pencil className="size-3.5" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => remove(item)}
-                      className="grid size-8 place-items-center rounded-lg border border-destructive/20 text-destructive transition hover:bg-destructive/10"
-                      aria-label="Delete listing"
-                    >
-                      <Trash2 className="size-3.5" />
-                    </button>
-                  </div>
-                </div>
-                {item.status === "rejected" && (
-                  <p className="mt-3 rounded-md bg-destructive/8 px-2 py-1.5 text-[10px] leading-4 text-destructive">
-                    This listing was rejected. Edit and save it to resubmit for review.
-                  </p>
-                )}
-              </div>
-            </article>
-          ))}
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[820px] text-left text-[12px]">
+              <thead>
+                <tr className="border-b border-border bg-secondary/40 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <th className="px-4 py-2.5 font-medium">Name</th>
+                  <th className="px-4 py-2.5 font-medium">Category</th>
+                  <th className="px-4 py-2.5 font-medium">Price</th>
+                  <th className="px-4 py-2.5 font-medium">Quantity</th>
+                  <th className="px-4 py-2.5 font-medium">Status</th>
+                  <th className="px-4 py-2.5 text-right font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {visible.map((item) => (
+                  <tr key={item.id} className="align-middle transition hover:bg-secondary/25">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
+                          {item.image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={item.image} alt="" className="size-full object-cover" />
+                          ) : (
+                            <ImageOff className="size-4 text-muted-foreground" />
+                          )}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="max-w-52 truncate font-medium">{item.name}</p>
+                          <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                            {item.location || "Location not set"}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">
+                      {categoryShortName(item.category)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="font-heading text-[13px] font-semibold">{formatCurrency(item.price)}</p>
+                      <p className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                        per {rentalUnitLabel(item.rentalType)}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">{item.quantity} unit(s)</td>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={item.status} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-end gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setEditing(item)}
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-medium text-muted-foreground transition hover:border-primary/40 hover:text-primary"
+                        >
+                          <Pencil className="size-3" /> Update
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => remove(item)}
+                          className="inline-grid size-7 place-items-center rounded-md border border-destructive/20 text-destructive transition hover:bg-destructive/10"
+                          aria-label="Delete listing"
+                        >
+                          <Trash2 className="size-3" />
+                        </button>
+                        <Link
+                          href={`/equipment/${item.id}`}
+                          className="inline-grid size-7 place-items-center rounded-md border border-border text-muted-foreground transition hover:border-primary/40 hover:text-primary"
+                          aria-label="View details"
+                        >
+                          <ArrowUpRight className="size-3" />
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
 

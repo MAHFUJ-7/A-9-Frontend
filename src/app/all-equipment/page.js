@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { ChevronLeft, ChevronRight, PackageSearch, SlidersHorizontal } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 import { apiFetch } from "@/lib/api";
 import EquipmentFilters from "@/components/equipment/EquipmentFilters";
 import EquipmentCard from "@/components/equipment/EquipmentCard";
@@ -21,7 +22,7 @@ function first(value) {
 
 function buildQuery(searchParams, page) {
   const params = new URLSearchParams();
-  ["search", "category", "rentalType", "availability", "sort"].forEach((key) => {
+  ["search", "category", "rentalType", "availability", "minPrice", "maxPrice", "sort"].forEach((key) => {
     const value = first(searchParams[key]);
     if (value) params.set(key, value);
   });
@@ -69,7 +70,8 @@ export default async function AllEquipmentPage({ searchParams }) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-paper blueprint">
+      <AmbientBackdrop />
+      <section className="relative overflow-hidden border-b border-border">
         <div className="container-x py-10 sm:py-14">
           <nav className="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted-foreground">
             <Link href="/" className="transition hover:text-primary">

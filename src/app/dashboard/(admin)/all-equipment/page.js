@@ -9,6 +9,7 @@ import {
   ImageOff,
   Loader2,
   Package,
+  Pencil,
   Search,
   ShieldCheck,
   Trash2,
@@ -23,6 +24,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/ui-bits/StatCard";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 import EmptyState from "@/components/ui-bits/EmptyState";
+import EditEquipmentDialog from "@/components/dashboard/EditEquipmentDialog";
 import { BRAND_MUTED as COLOR_MUTED, BRAND_ORANGE as COLOR_BRAND } from "@/lib/colors";
 
 const TABS = ["all", "pending", "approved", "rejected"];
@@ -32,6 +34,7 @@ export default function AllEquipmentPage() {
   const [tab, setTab] = useState("all");
   const [search, setSearch] = useState("");
   const [busy, setBusy] = useState(null);
+  const [editing, setEditing] = useState(null);
   const items = useMemo(() => (Array.isArray(data) ? data : []), [data]);
 
   const counts = {
@@ -244,6 +247,15 @@ export default function AllEquipmentPage() {
                             Approve
                           </button>
                         )}
+                        <button
+                          type="button"
+                          disabled={Boolean(busy)}
+                          onClick={() => setEditing(item)}
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2.5 text-[10px] font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-primary disabled:opacity-50"
+                        >
+                          <Pencil className="size-3" />
+                          Update
+                        </button>
                         {item.status !== "rejected" && (
                           <button
                             type="button"
@@ -273,6 +285,14 @@ export default function AllEquipmentPage() {
           </div>
         )}
       </div>
+
+      <EditEquipmentDialog
+        open={Boolean(editing)}
+        item={editing}
+        canModerate
+        onClose={() => setEditing(null)}
+        onSaved={refetch}
+      />
     </div>
   );
 }

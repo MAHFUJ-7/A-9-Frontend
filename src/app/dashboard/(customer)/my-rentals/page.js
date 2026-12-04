@@ -5,7 +5,6 @@ import { useState } from "react";
 import { toast } from "sonner";
 import {
   ArrowUpRight,
-  CalendarDays,
   CircleDollarSign,
   Clock3,
   ImageOff,
@@ -15,7 +14,7 @@ import {
 } from "lucide-react";
 import { useApi } from "@/hooks/use-api";
 import { authFetch } from "@/lib/client-api";
-import { formatCurrency, formatDateRange } from "@/lib/format";
+import { formatCurrency, formatDate, formatDateRange } from "@/lib/format";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/ui-bits/StatCard";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
@@ -86,9 +85,9 @@ export default function MyRentalsPage() {
       </div>
 
       {loading ? (
-        <div className="space-y-3">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <div key={index} className="h-40 animate-pulse rounded-xl border border-border bg-card" />
+        <div className="space-y-2 rounded-xl border border-border bg-card p-4">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div key={index} className="h-14 animate-pulse rounded-lg bg-secondary" />
           ))}
         </div>
       ) : error ? (
@@ -114,76 +113,81 @@ export default function MyRentalsPage() {
           action={<EmptyStateLink href="/all-equipment">Find equipment</EmptyStateLink>}
         />
       ) : (
-        <div className="space-y-3">
-          {bookings.map((booking) => (
-            <article key={booking.id} className="overflow-hidden rounded-xl border border-border bg-card">
-              <div className="flex flex-col sm:flex-row">
-                <div className="relative h-32 w-full shrink-0 bg-secondary sm:h-auto sm:w-40">
-                  {booking.equipmentImage ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={booking.equipmentImage} alt="" className="size-full object-cover" />
-                  ) : (
-                    <span className="grid size-full place-items-center text-muted-foreground">
-                      <ImageOff className="size-6" />
-                    </span>
-                  )}
-                </div>
-                <div className="min-w-0 flex-1 p-4">
-                  <div className="flex flex-wrap items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
-                        {booking.category || "Equipment"} · #{booking.id?.slice(-6)}
-                      </p>
-                      <h2 className="mt-1 truncate font-heading text-[15px] font-semibold">{booking.equipmentName}</h2>
-                      <p className="mt-1 flex items-center gap-1 text-[11px] text-muted-foreground">
-                        <CalendarDays className="size-3" />
-                        {formatDateRange(booking.startDate, booking.endDate)} · Qty {booking.quantity}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <StatusBadge status={booking.bookingStatus} />
-                      <StatusBadge status={booking.paymentStatus} />
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap items-end justify-between gap-3 border-t border-border pt-3">
-                    <div className="flex flex-wrap gap-x-5 gap-y-1 text-[10.5px] text-muted-foreground">
-                      <span>
-                        Owner: <span className="text-foreground">{booking.ownerName || "Verified owner"}</span>
-                      </span>
-                      <span>
-                        Delivery: <span className="text-foreground">{booking.deliveryAddress}</span>
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="text-right">
-                        <p className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted-foreground">Total</p>
-                        <p className="font-heading text-[16px] font-semibold">{formatCurrency(booking.totalAmount)}</p>
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[860px] text-left text-[12px]">
+              <thead>
+                <tr className="border-b border-border bg-secondary/40 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <th className="px-4 py-2.5 font-medium">Equipment</th>
+                  <th className="px-4 py-2.5 font-medium">Start date</th>
+                  <th className="px-4 py-2.5 font-medium">End date</th>
+                  <th className="px-4 py-2.5 font-medium">Booking date</th>
+                  <th className="px-4 py-2.5 font-medium">Total</th>
+                  <th className="px-4 py-2.5 font-medium">Payment</th>
+                  <th className="px-4 py-2.5 font-medium">Booking status</th>
+                  <th className="px-4 py-2.5 text-right font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {bookings.map((booking) => (
+                  <tr key={booking.id} className="align-middle transition hover:bg-secondary/25">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
+                          {booking.equipmentImage ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={booking.equipmentImage} alt="" className="size-full object-cover" />
+                          ) : (
+                            <ImageOff className="size-4 text-muted-foreground" />
+                          )}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="max-w-52 truncate font-medium">{booking.equipmentName}</p>
+                          <p className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                            #{booking.id?.slice(-6)} · qty {booking.quantity}
+                          </p>
+                        </div>
                       </div>
-                      <Link
-                        href={`/equipment/${booking.equipmentId}`}
-                        className="grid size-8 place-items-center rounded-lg border border-border text-muted-foreground transition hover:border-primary/40 hover:text-primary"
-                        aria-label="View equipment"
-                      >
-                        <ArrowUpRight className="size-3.5" />
-                      </Link>
-                      {booking.bookingStatus === "pending" && (
-                        <button
-                          type="button"
-                          disabled={cancelling === booking.id}
-                          onClick={() => cancelBooking(booking)}
-                          className="inline-flex h-8 items-center gap-1 rounded-lg border border-destructive/25 px-2.5 text-[11px] font-medium text-destructive transition hover:bg-destructive/10 disabled:opacity-50"
+                    </td>
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">{formatDate(booking.startDate)}</td>
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">{formatDate(booking.endDate)}</td>
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">{formatDate(booking.createdAt)}</td>
+                    <td className="px-4 py-3 font-heading text-[13px] font-semibold">
+                      {formatCurrency(booking.totalAmount)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={booking.paymentStatus} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={booking.bookingStatus} />
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-end gap-1.5">
+                        {booking.bookingStatus === "pending" && (
+                          <button
+                            type="button"
+                            disabled={cancelling === booking.id}
+                            onClick={() => cancelBooking(booking)}
+                            className="inline-flex h-7 items-center gap-1 rounded-md border border-destructive/25 px-2 text-[10px] font-medium text-destructive transition hover:bg-destructive/10 disabled:opacity-50"
+                          >
+                            <XCircle className="size-3" />
+                            {cancelling === booking.id ? "Cancelling…" : "Cancel"}
+                          </button>
+                        )}
+                        <Link
+                          href={`/equipment/${booking.equipmentId}`}
+                          className="grid size-7 place-items-center rounded-md border border-border text-muted-foreground transition hover:border-primary/40 hover:text-primary"
+                          aria-label="View equipment"
                         >
-                          <XCircle className="size-3.5" />
-                          {cancelling === booking.id ? "Cancelling…" : "Cancel"}
-                        </button>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          ))}
+                          <ArrowUpRight className="size-3" />
+                        </Link>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>

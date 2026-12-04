@@ -10,6 +10,8 @@ export default function EquipmentFilters() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [search, setSearch] = useState(searchParams.get("search") || "");
+  const [minPrice, setMinPrice] = useState(searchParams.get("minPrice") || "");
+  const [maxPrice, setMaxPrice] = useState(searchParams.get("maxPrice") || "");
 
   const current = {
     category: searchParams.get("category") || "",
@@ -33,15 +35,39 @@ export default function EquipmentFilters() {
     push({ search: search.trim() });
   };
 
+  // Price inputs are committed on blur / Enter so the list does not refetch on
+  // every keystroke. A reversed range is silently swapped instead of erroring.
+  const applyPrice = () => {
+    let low = minPrice.trim();
+    let high = maxPrice.trim();
+    if (low && high && Number(low) > Number(high)) {
+      [low, high] = [high, low];
+    }
+    setMinPrice(low);
+    setMaxPrice(high);
+    push({ minPrice: low, maxPrice: high });
+  };
+
+  const priceKeyDown = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      applyPrice();
+    }
+  };
+
   const hasFilters =
     current.category ||
     current.rentalType ||
     current.availability ||
     current.sort !== "newest" ||
-    searchParams.get("search");
+    searchParams.get("search") ||
+    searchParams.get("minPrice") ||
+    searchParams.get("maxPrice");
 
   const reset = () => {
     setSearch("");
+    setMinPrice("");
+    setMaxPrice("");
     router.push(pathname);
   };
 
@@ -68,7 +94,7 @@ export default function EquipmentFilters() {
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 lg:grid-cols-3">
           <label className="relative">
             <span className="sr-only">Category</span>
             <select
@@ -115,6 +141,42 @@ export default function EquipmentFilters() {
               <option value="unavailable">Booked out</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-2.5 top-3 size-3.5 text-muted-foreground" />
+          </label>
+
+          <label className="flex items-center gap-1.5 rounded-lg border border-input bg-background px-2.5">
+            <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+              Min $
+            </span>
+            <input
+              type="number"
+              min="0"
+              inputMode="numeric"
+              value={minPrice}
+              onChange={(event) => setMinPrice(event.target.value)}
+              onBlur={applyPrice}
+              onKeyDown={priceKeyDown}
+              placeholder="0"
+              className="h-10 w-full min-w-0 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/60"
+              aria-label="Minimum price"
+            />
+          </label>
+
+          <label className="flex items-center gap-1.5 rounded-lg border border-input bg-background px-2.5">
+            <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+              Max $
+            </span>
+            <input
+              type="number"
+              min="0"
+              inputMode="numeric"
+              value={maxPrice}
+              onChange={(event) => setMaxPrice(event.target.value)}
+              onBlur={applyPrice}
+              onKeyDown={priceKeyDown}
+              placeholder="Any"
+              className="h-10 w-full min-w-0 bg-transparent text-[12px] outline-none placeholder:text-muted-foreground/60"
+              aria-label="Maximum price"
+            />
           </label>
 
           <label className="relative">

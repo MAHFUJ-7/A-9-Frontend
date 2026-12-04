@@ -1,4 +1,4 @@
-import { BadgeCheck, FileCheck2, ShieldCheck, Wallet } from "lucide-react";
+import { BadgeCheck, CalendarClock, FileCheck2, ShieldCheck, Tag, Wallet } from "lucide-react";
 import SectionHeading from "@/components/ui-bits/SectionHeading";
 
 const FEATURES = [
@@ -15,16 +15,28 @@ const FEATURES = [
     note: "02",
   },
   {
+    icon: CalendarClock,
+    title: "Flexible rental periods",
+    description: "Rent by the day, week or month — pick the window that matches the job.",
+    note: "03",
+  },
+  {
+    icon: Tag,
+    title: "Affordable, fair prices",
+    description: "Compare transparent rates across owners and filter by the budget you have.",
+    note: "04",
+  },
+  {
     icon: ShieldCheck,
     title: "Protected handover",
     description: "Delivery details and contact info are shared only once a booking is confirmed.",
-    note: "03",
+    note: "05",
   },
   {
     icon: Wallet,
     title: "Secure Stripe checkout",
     description: "Payments are processed by Stripe. No card details ever touch our servers.",
-    note: "04",
+    note: "06",
   },
 ];
 

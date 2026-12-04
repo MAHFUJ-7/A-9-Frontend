@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
-import { ArrowUpRight, Heart, Loader2, XCircle } from "lucide-react";
+import { ArrowUpRight, Heart, ImageOff, Loader2, XCircle } from "lucide-react";
 import { useApi } from "@/hooks/use-api";
 import { authFetch } from "@/lib/client-api";
 import { categoryShortName } from "@/lib/categories";
+import { formatCurrency, rentalUnitLabel } from "@/lib/format";
 import PageHeader from "@/components/dashboard/PageHeader";
+import StatusBadge from "@/components/ui-bits/StatusBadge";
 import EmptyState, { EmptyStateLink } from "@/components/ui-bits/EmptyState";
-import EquipmentCard, { EquipmentCardSkeleton } from "@/components/equipment/EquipmentCard";
 
 export default function FavoritesPage() {
   const { data, loading, error, refetch } = useApi("/api/favorites");
@@ -61,9 +62,9 @@ export default function FavoritesPage() {
       </div>
 
       {loading ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <EquipmentCardSkeleton key={index} />
+        <div className="space-y-2 rounded-xl border border-border bg-card p-4">
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div key={index} className="h-14 animate-pulse rounded-lg bg-secondary" />
           ))}
         </div>
       ) : error ? (
@@ -89,29 +90,83 @@ export default function FavoritesPage() {
           action={<EmptyStateLink href="/all-equipment">Explore equipment</EmptyStateLink>}
         />
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {favorites.map((entry) => (
-            <EquipmentCard
-              key={entry.id || entry.equipmentId}
-              item={entry.equipment}
-              footer={
-                <div className="mt-3 flex items-center justify-between gap-2 border-t border-border/70 pt-2.5">
-                  <span className="font-mono text-[8.5px] uppercase tracking-[0.12em] text-muted-foreground">
-                    {categoryShortName(entry.equipment.category)}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={removing === entry.equipmentId}
-                    onClick={() => remove(entry)}
-                    className="inline-flex items-center gap-1 text-[10.5px] font-medium text-destructive transition hover:underline disabled:opacity-50"
-                  >
-                    {removing === entry.equipmentId ? <Loader2 className="size-3 animate-spin" /> : <Heart className="size-3 fill-current" />}
-                    Remove
-                  </button>
-                </div>
-              }
-            />
-          ))}
+        <div className="overflow-hidden rounded-xl border border-border bg-card">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[760px] text-left text-[12px]">
+              <thead>
+                <tr className="border-b border-border bg-secondary/40 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <th className="px-4 py-2.5 font-medium">Equipment</th>
+                  <th className="px-4 py-2.5 font-medium">Category</th>
+                  <th className="px-4 py-2.5 font-medium">Price</th>
+                  <th className="px-4 py-2.5 font-medium">Availability</th>
+                  <th className="px-4 py-2.5 text-right font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {favorites.map((entry) => {
+                  const item = entry.equipment;
+                  const available = Number(item.quantity) > 0;
+                  return (
+                    <tr key={entry.id || entry.equipmentId} className="align-middle transition hover:bg-secondary/25">
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2.5">
+                          <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
+                            {item.image ? (
+                              // eslint-disable-next-line @next/next/no-img-element
+                              <img src={item.image} alt="" className="size-full object-cover" />
+                            ) : (
+                              <ImageOff className="size-4 text-muted-foreground" />
+                            )}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="max-w-56 truncate font-medium">{item.name}</p>
+                            <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                              {item.location || "Location not set"}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-[11px] text-muted-foreground">
+                        {categoryShortName(item.category)}
+                      </td>
+                      <td className="px-4 py-3">
+                        <p className="font-heading text-[13px] font-semibold">{formatCurrency(item.price)}</p>
+                        <p className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                          per {rentalUnitLabel(item.rentalType)}
+                        </p>
+                      </td>
+                      <td className="px-4 py-3">
+                        <StatusBadge status={available ? "available" : "unavailable"} />
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex items-center justify-end gap-1.5">
+                          <Link
+                            href={`/equipment/${item.id}`}
+                            className="inline-flex h-7 items-center gap-1 rounded-md bg-primary px-2.5 text-[10px] font-semibold text-primary-foreground transition hover:bg-primary/90"
+                          >
+                            View details <ArrowUpRight className="size-3" />
+                          </Link>
+                          <button
+                            type="button"
+                            disabled={removing === entry.equipmentId}
+                            onClick={() => remove(entry)}
+                            className="inline-flex h-7 items-center gap-1 rounded-md border border-destructive/25 px-2 text-[10px] font-medium text-destructive transition hover:bg-destructive/10 disabled:opacity-50"
+                          >
+                            {removing === entry.equipmentId ? (
+                              <Loader2 className="size-3 animate-spin" />
+                            ) : (
+                              <Heart className="size-3 fill-current" />
+                            )}
+                            Remove
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         </div>
       )}
     </div>
