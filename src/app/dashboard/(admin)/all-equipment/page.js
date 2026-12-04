@@ -192,81 +192,95 @@ export default function AllEquipmentPage() {
             <EmptyState icon={Package} compact title="No listings in this view" description="Try another status tab or clear the search." />
           </div>
         ) : (
-          <div className="divide-y divide-border">
-            {visible.map((item) => (
-              <article key={item.id} className="p-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                  <div className="relative h-16 w-full shrink-0 overflow-hidden rounded-lg bg-secondary sm:h-16 sm:w-24">
-                    {item.image ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={item.image} alt="" className="size-full object-cover" />
-                    ) : (
-                      <span className="grid size-full place-items-center text-muted-foreground">
-                        <ImageOff className="size-5" />
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div className="min-w-0">
-                        <h2 className="truncate font-heading text-[14px] font-semibold">{item.name}</h2>
-                        <p className="mt-0.5 text-[10.5px] text-muted-foreground">
-                          {categoryShortName(item.category)} · {item.ownerName || item.ownerEmail}
-                        </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[880px] text-left text-[12px]">
+              <thead>
+                <tr className="border-b border-border bg-secondary/40 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <th className="px-4 py-2.5 font-medium">Equipment</th>
+                  <th className="px-4 py-2.5 font-medium">Category</th>
+                  <th className="px-4 py-2.5 font-medium">Owner</th>
+                  <th className="px-4 py-2.5 font-medium">Price</th>
+                  <th className="px-4 py-2.5 font-medium">Qty</th>
+                  <th className="px-4 py-2.5 font-medium">Status</th>
+                  <th className="px-4 py-2.5 text-right font-medium">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border">
+                {visible.map((item) => (
+                  <tr key={item.id} className="align-middle transition hover:bg-secondary/25">
+                    <td className="px-4 py-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
+                          {item.image ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={item.image} alt="" className="size-full object-cover" />
+                          ) : (
+                            <ImageOff className="size-4 text-muted-foreground" />
+                          )}
+                        </span>
+                        <div className="min-w-0">
+                          <Link
+                            href={`/equipment/${item.id}`}
+                            className="block max-w-52 truncate font-medium transition hover:text-primary"
+                          >
+                            {item.name}
+                          </Link>
+                          <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
+                            {item.location || "Location not set"}
+                          </p>
+                        </div>
                       </div>
+                    </td>
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">
+                      {categoryShortName(item.category)}
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="max-w-40 truncate text-[11px]">{item.ownerName || "Owner"}</p>
+                      <p className="max-w-40 truncate text-[10px] text-muted-foreground">{item.ownerEmail}</p>
+                    </td>
+                    <td className="px-4 py-3">
+                      <p className="font-heading text-[13px] font-semibold">{formatCurrency(item.price)}</p>
+                      <p className="mt-0.5 font-mono text-[8.5px] uppercase tracking-[0.1em] text-muted-foreground">
+                        per {rentalUnitLabel(item.rentalType)}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3 text-[11px] text-muted-foreground">{item.quantity}</td>
+                    <td className="px-4 py-3">
                       <StatusBadge status={item.status} />
-                    </div>
-                    <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10.5px] text-muted-foreground">
-                      <span>
-                        <span className="font-heading text-[13px] font-semibold text-foreground">
-                          {formatCurrency(item.price)}
-                        </span>{" "}
-                        / {rentalUnitLabel(item.rentalType)}
-                      </span>
-                      <span>Qty {item.quantity}</span>
-                      <span className="truncate">{item.ownerEmail}</span>
-                    </div>
-
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/70 pt-2.5">
-                      <Link
-                        href={`/equipment/${item.id}`}
-                        className="inline-flex items-center gap-1 text-[10.5px] font-medium text-muted-foreground transition hover:text-primary"
-                      >
-                        Preview <ArrowUpRight className="size-3" />
-                      </Link>
-                      <div className="flex flex-wrap items-center gap-1.5">
+                    </td>
+                    <td className="px-4 py-3">
+                      <div className="flex flex-wrap items-center justify-end gap-1.5">
                         {item.status !== "approved" && (
                           <button
                             type="button"
                             disabled={Boolean(busy)}
                             onClick={() => setStatus(item, "approved")}
-                            className="inline-flex h-7 items-center gap-1 rounded-md bg-emerald-600 px-2.5 text-[10px] font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                            className="inline-flex h-7 items-center gap-1 rounded-md bg-emerald-600 px-2 text-[10px] font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-50"
                           >
                             {busy === `${item.id}:approved` ? <Loader2 className="size-3 animate-spin" /> : <Check className="size-3" />}
                             Approve
+                          </button>
+                        )}
+                        {item.status !== "rejected" && (
+                          <button
+                            type="button"
+                            disabled={Boolean(busy)}
+                            onClick={() => setStatus(item, "rejected")}
+                            className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-500/30 px-2 text-[10px] font-semibold text-amber-700 transition hover:bg-amber-500/10 disabled:opacity-50 dark:text-amber-400"
+                          >
+                            {busy === `${item.id}:rejected` ? <Loader2 className="size-3 animate-spin" /> : <X className="size-3" />}
+                            Reject
                           </button>
                         )}
                         <button
                           type="button"
                           disabled={Boolean(busy)}
                           onClick={() => setEditing(item)}
-                          className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2.5 text-[10px] font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-primary disabled:opacity-50"
+                          className="inline-flex h-7 items-center gap-1 rounded-md border border-border px-2 text-[10px] font-semibold text-muted-foreground transition hover:border-primary/40 hover:text-primary disabled:opacity-50"
                         >
                           <Pencil className="size-3" />
                           Update
                         </button>
-                        {item.status !== "rejected" && (
-                          <button
-                            type="button"
-                            disabled={Boolean(busy)}
-                            onClick={() => setStatus(item, "rejected")}
-                            className="inline-flex h-7 items-center gap-1 rounded-md border border-amber-500/30 px-2.5 text-[10px] font-semibold text-amber-700 transition hover:bg-amber-500/10 disabled:opacity-50 dark:text-amber-400"
-                          >
-                            {busy === `${item.id}:rejected` ? <Loader2 className="size-3 animate-spin" /> : <X className="size-3" />}
-                            Reject
-                          </button>
-                        )}
                         <button
                           type="button"
                           disabled={Boolean(busy)}
@@ -277,11 +291,11 @@ export default function AllEquipmentPage() {
                           {busy === `${item.id}:delete` ? <Loader2 className="size-3 animate-spin" /> : <Trash2 className="size-3" />}
                         </button>
                       </div>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </div>
