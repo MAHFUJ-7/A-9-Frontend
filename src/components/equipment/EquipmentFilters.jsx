@@ -45,6 +45,9 @@ export default function EquipmentFilters() {
     }
     setMinPrice(low);
     setMaxPrice(high);
+    if (low === (searchParams.get("minPrice") || "") && high === (searchParams.get("maxPrice") || "")) {
+      return;
+    }
     push({ minPrice: low, maxPrice: high });
   };
 
