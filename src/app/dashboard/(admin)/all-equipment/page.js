@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import {
-  ArrowUpRight,
   Check,
   ImageOff,
   Loader2,
