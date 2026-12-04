@@ -35,7 +35,7 @@ export default function ReviewsSection({ reviews = [] }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5 }}
-          className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-ink p-7 text-white blueprint-inverse"
+          className="relative flex flex-col justify-between overflow-hidden rounded-xl bg-ink p-7 text-white"
         >
           <div>
             <p className="font-mono text-[9px] uppercase tracking-[0.22em] text-white/50">Renter satisfaction</p>

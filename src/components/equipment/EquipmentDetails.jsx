@@ -20,6 +20,7 @@ import {
   Sparkles,
   Tag,
 } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 import { useSession } from "@/lib/auth-client";
 import { authFetch } from "@/lib/client-api";
 import { useApi } from "@/hooks/use-api";
@@ -159,7 +160,8 @@ export default function EquipmentDetails({ id, paymentCancelled = false }) {
   ];
 
   return (
-    <div className="pb-24 lg:pb-0">
+    <div className="relative pb-24 lg:pb-0">
+      <AmbientBackdrop />
       <div className="container-x py-7 lg:py-10">
         <nav className="flex flex-wrap items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-muted-foreground">
           <Link href="/" className="transition hover:text-primary">

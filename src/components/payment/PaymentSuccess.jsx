@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   XCircle,
 } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 import { authFetch } from "@/lib/client-api";
 import { formatCurrency, formatDateRange } from "@/lib/format";
 
@@ -74,7 +75,8 @@ function PaymentSuccess({ sessionId }) {
 
   if (state.status === "confirming") {
     return (
-      <div className="container-x flex min-h-[60vh] items-center justify-center py-16">
+      <div className="relative container-x flex min-h-[60vh] items-center justify-center py-16">
+        <AmbientBackdrop />
         <div className="w-full max-w-md rounded-2xl border border-border bg-card p-8 text-center">
           <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/12 text-primary">
             <Loader2 className="size-6 animate-spin" />
@@ -96,7 +98,8 @@ function PaymentSuccess({ sessionId }) {
   if (state.status === "missing" || state.status === "error") {
     const missing = state.status === "missing";
     return (
-      <div className="container-x py-16">
+      <div className="relative container-x py-16">
+        <AmbientBackdrop />
         <div className="mx-auto max-w-lg rounded-2xl border border-border bg-card p-8 text-center">
           <span className="mx-auto grid size-14 place-items-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-amber-600">
             {missing ? <ReceiptText className="size-6" /> : <XCircle className="size-6" />}
@@ -142,7 +145,8 @@ function PaymentSuccess({ sessionId }) {
   const bookedOn = booking.paidAt || booking.updatedAt || booking.createdAt;
 
   return (
-    <div className="container-x py-12 lg:py-16">
+    <div className="relative container-x py-12 lg:py-16">
+      <AmbientBackdrop />
       <div className="mx-auto max-w-3xl">
         <div className="text-center">
           <motion.span

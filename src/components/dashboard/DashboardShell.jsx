@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "cn";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 import { signOut } from "@/lib/auth-client";
 import { clearAuthCache } from "@/lib/auth-token";
 import { DASHBOARD_LINKS, ROLE_DESCRIPTIONS, ROLE_LABELS } from "@/lib/roles";
@@ -77,12 +78,13 @@ export default function DashboardShell({ user, role, children }) {
   );
 
   return (
-    <div className="container-x py-7 lg:py-10">
+    <div className="relative container-x py-7 lg:py-10">
+      <AmbientBackdrop />
       <div className="grid gap-7 lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-10">
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-3">
             <div className="overflow-hidden rounded-xl border border-border bg-card">
-              <div className="border-b border-border bg-ink px-4 py-4 text-white blueprint-inverse">
+              <div className="border-b border-border bg-ink px-4 py-4 text-white">
                 <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/50">
                   Workspace
                 </p>

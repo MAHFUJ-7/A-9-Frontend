@@ -274,7 +274,7 @@ export default function AddEquipmentPage() {
             </ul>
           </div>
 
-          <div className="rounded-xl border border-border bg-ink p-5 text-white blueprint-inverse">
+          <div className="rounded-xl border border-border bg-ink p-5 text-white">
             <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-white/50">Owner earnings</p>
             <p className="mt-2 text-[12px] leading-5 text-white/60">
               You keep 100% of the rental rate in this demo. Payouts are recorded

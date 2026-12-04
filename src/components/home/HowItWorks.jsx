@@ -26,7 +26,6 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section className="relative overflow-hidden bg-ink py-16 text-white lg:py-20">
-      <div className="pointer-events-none absolute inset-0 blueprint-inverse opacity-60" />
       <div className="container-x relative">
         <SectionHeading
           light

@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Ban, RotateCcw } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 
 export default function PaymentCancelled() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="container-x flex min-h-[70vh] items-center justify-center py-16">
+    <div className="relative container-x flex min-h-[70vh] items-center justify-center py-16">
+      <AmbientBackdrop />
       <motion.div
         initial={reduceMotion ? false : { opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}

@@ -10,7 +10,7 @@ export default function CategoryGrid({ categories = [] }) {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="border-y border-border bg-card/45 blueprint">
+    <section className="border-y border-border bg-card/45">
       <div className="container-x py-16 lg:py-20">
         <SectionHeading
           eyebrow="Browse by category"

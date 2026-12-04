@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Wallet,
 } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 
 export const metadata = {
   title: "How it works",
@@ -120,7 +121,8 @@ function StepGrid({ steps, tone = "light" }) {
 export default function HowItWorksPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-paper blueprint">
+      <AmbientBackdrop />
+      <section className="relative overflow-hidden border-b border-border">
         <div className="container-x py-14 sm:py-20">
           <p className="eyebrow">
             <span className="h-px w-6 bg-primary/70" />

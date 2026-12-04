@@ -1,14 +1,6 @@
 import Link from "next/link";
-import {
-  ArrowRight,
-  BadgeCheck,
-  Gauge,
-  Handshake,
-  MapPin,
-  ShieldCheck,
-  Sparkles,
-  Users,
-} from "lucide-react";
+import { ArrowRight, BadgeCheck, Gauge, Handshake, MapPin, ShieldCheck, Sparkles, Users } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 
 export const metadata = {
   title: "About",
@@ -53,7 +45,8 @@ const STATS = [
 export default function AboutPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-paper blueprint">
+      <AmbientBackdrop />
+      <section className="relative overflow-hidden border-b border-border">
         <div className="container-x py-14 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
             <div>

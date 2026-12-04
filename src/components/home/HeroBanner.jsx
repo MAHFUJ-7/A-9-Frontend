@@ -9,31 +9,19 @@ import {
   BadgeCheck,
   MapPin,
   Search,
-  ShieldCheck,
   Star,
 } from "lucide-react";
 import { formatCurrency, rentalUnitLabel } from "@/lib/format";
 
 const POPULAR = [
-  { label: "Excavator", query: "excavator" },
-  { label: "Camera kit", query: "camera" },
-  { label: "Cargo van", query: "van" },
-  { label: "Projector", query: "projector" },
-];
-
-const TICKER = [
-  "Construction",
-  "Photography",
-  "Vehicles",
-  "Agriculture",
-  "Events",
-  "Electronics",
-  "Power tools",
-  "Audio",
+  { label: "Excavators", query: "excavator" },
+  { label: "Camera kits", query: "camera" },
+  { label: "Cargo vans", query: "van" },
+  { label: "Projectors", query: "projector" },
 ];
 
 const STATS = [
-  { value: "1.2k+", label: "Live listings" },
+  { value: "1.2k+", label: "Ready-to-rent listings" },
   { value: "860+", label: "Verified owners" },
   { value: "4.9/5", label: "Renter rating" },
 ];
@@ -49,9 +37,8 @@ export default function HeroBanner({ featured }) {
   const listingHref = item?.id ? `/equipment/${item.id}` : "/all-equipment";
   const price = item ? formatCurrency(item.price) : "$180";
   const unit = item ? rentalUnitLabel(item.rentalType) : "day";
-
   const rise = {
-    hidden: { opacity: 0, y: reduceMotion ? 0 : 20 },
+    hidden: { opacity: 0, y: reduceMotion ? 0 : 18 },
     show: { opacity: 1, y: 0 },
   };
 
@@ -62,87 +49,88 @@ export default function HeroBanner({ featured }) {
   };
 
   return (
-    <section className="relative overflow-hidden border-b border-border bg-card">
-      {/* texture + warm light */}
-      <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-70" />
+    <section className="relative isolate overflow-hidden bg-background">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -left-40 -top-48 size-[38rem] rounded-full opacity-[0.16] blur-3xl"
+        className="pointer-events-none absolute -left-48 -top-56 size-[40rem] rounded-full opacity-20 blur-3xl"
         style={{ background: "radial-gradient(closest-side, var(--ember), transparent)" }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 top-1/2 size-[24rem] rounded-full opacity-[0.10] blur-3xl"
-        style={{ background: "radial-gradient(closest-side, var(--ember), transparent)" }}
+        className="pointer-events-none absolute -right-52 top-1/4 size-[34rem] rounded-full opacity-10 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, var(--gold), transparent)" }}
       />
 
-      <div className="container-x relative grid items-center gap-12 pb-12 pt-10 lg:grid-cols-[1.03fr_0.97fr] lg:gap-16 lg:pb-16 lg:pt-16">
-        <motion.div initial="hidden" animate="show" transition={{ staggerChildren: 0.08 }}>
+      <div className="container-x relative grid items-center gap-12 pb-14 pt-12 sm:pb-16 sm:pt-16 lg:min-h-[690px] lg:grid-cols-[1fr_0.94fr] lg:gap-16 lg:py-20">
+        <motion.div
+          initial="hidden"
+          animate="show"
+          transition={{ staggerChildren: 0.09 }}
+          className="relative z-10"
+        >
           <motion.div variants={rise} transition={{ duration: 0.45 }}>
-            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 py-1.5 pl-2 pr-3 font-mono text-[9.5px] uppercase tracking-[0.2em] text-muted-foreground backdrop-blur">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-ember/60" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-ember" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground shadow-sm backdrop-blur">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/40" />
+                <span className="relative inline-flex size-2 rounded-full bg-primary" />
               </span>
-              Peer-to-peer equipment marketplace
+              The equipment marketplace
             </span>
           </motion.div>
 
           <motion.h1
             variants={rise}
             transition={{ duration: 0.5 }}
-            className="display mt-6 text-[2.7rem] leading-[0.95] text-foreground sm:text-[3.5rem] lg:text-[4.1rem]"
+            className="display mt-7 max-w-[42rem] text-[3.25rem] leading-[0.96] text-foreground sm:text-[4.25rem] lg:text-[5.1rem]"
           >
-            Rent the gear.
+            Big ideas
             <br />
-            <span className="text-ember-ink">Build the thing.</span>
+            need the right <span className="text-primary">gear.</span>
           </motion.h1>
 
           <motion.p
             variants={rise}
             transition={{ duration: 0.5 }}
-            className="mt-6 max-w-[34rem] text-[14.5px] leading-6 text-muted-foreground"
+            className="mt-6 max-w-[34rem] text-[15px] leading-7 text-muted-foreground sm:text-base"
           >
-            Verified equipment from owners around the corner — excavators, cinema
-            kits, cargo vans and site tools. Book in minutes, collect the same day.
+            Find the professional equipment you need, right when you need it.
+            Book from trusted local owners and get straight to work.
           </motion.p>
 
           <motion.form
             variants={rise}
             transition={{ duration: 0.5 }}
             onSubmit={submitSearch}
-            className="mt-8 flex flex-col gap-1.5 rounded-2xl border border-border bg-background p-1.5 shadow-[0_24px_50px_-38px_rgba(27,20,16,0.55)] sm:flex-row sm:items-center"
+            className="mt-8 flex flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-[0_20px_60px_-32px_rgba(16,24,40,0.42)] sm:flex-row sm:items-center"
           >
-            <label className="flex min-w-0 flex-1 items-center gap-2.5 rounded-xl px-3">
-              <Search className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <label className="flex min-w-0 flex-1 items-center gap-3 rounded-xl px-3">
+              <Search className="size-[18px] shrink-0 text-muted-foreground" aria-hidden="true" />
               <input
                 name="search"
-                placeholder="Search excavators, cameras, projectors…"
-                className="h-11 w-full min-w-0 bg-transparent text-[13px] text-foreground outline-none placeholder:text-muted-foreground/70"
+                placeholder="What are you looking to rent?"
+                className="h-12 w-full min-w-0 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground/75"
                 aria-label="Search equipment"
               />
             </label>
             <button
               type="submit"
-              className="inline-flex h-11 w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-ember px-5 text-[13px] font-bold text-ember-foreground transition hover:brightness-105 active:scale-[0.99] sm:w-auto"
+              className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition hover:brightness-110 active:scale-[0.99] sm:w-auto"
             >
-              Find gear <ArrowRight className="size-4" aria-hidden="true" />
+              Explore gear <ArrowRight className="size-4" aria-hidden="true" />
             </button>
           </motion.form>
 
           <motion.div
             variants={rise}
             transition={{ duration: 0.5 }}
-            className="mt-4 flex flex-wrap items-center gap-2 text-[11px]"
+            className="mt-4 flex flex-wrap items-center gap-2.5 text-xs"
           >
-            <span className="font-mono uppercase tracking-[0.16em] text-muted-foreground/70">
-              Popular
-            </span>
+            <span className="mr-1 font-medium text-muted-foreground">Popular:</span>
             {POPULAR.map((chip) => (
               <Link
                 key={chip.label}
                 href={`/all-equipment?search=${encodeURIComponent(chip.query)}`}
-                className="rounded-full border border-border px-2.5 py-1 text-muted-foreground transition hover:border-ember/50 hover:text-ember-ink"
+                className="rounded-full border border-border/80 bg-card/60 px-3 py-1.5 text-muted-foreground transition hover:border-primary/50 hover:text-primary"
               >
                 {chip.label}
               </Link>
@@ -152,35 +140,30 @@ export default function HeroBanner({ featured }) {
           <motion.div
             variants={rise}
             transition={{ duration: 0.5 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
+            className="mt-5"
           >
             <Link
-              href="/all-equipment"
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-[13px] font-semibold text-primary-foreground transition hover:opacity-90"
-            >
-              Browse equipment <ArrowRight className="size-4" aria-hidden="true" />
-            </Link>
-            <Link
               href="/dashboard/add-equipment"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-border px-5 text-[13px] font-semibold text-foreground transition hover:border-ember/50 hover:text-ember-ink"
+              className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-foreground transition hover:text-primary"
             >
-              List your equipment <ArrowUpRight className="size-4" aria-hidden="true" />
+              Have equipment to share? List it here
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
           </motion.div>
 
           <motion.dl
             variants={rise}
             transition={{ duration: 0.5 }}
-            className="mt-9 grid max-w-[30rem] grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border"
+            className="mt-9 grid max-w-[34rem] grid-cols-3 border-t border-border pt-5"
           >
             {STATS.map((stat) => (
-              <div key={stat.label} className="bg-background px-4 py-3">
+              <div key={stat.label} className="pr-3 sm:pr-5">
                 <dt className="sr-only">{stat.label}</dt>
                 <dd>
-                  <span className="block font-heading text-lg font-bold tracking-tight text-foreground">
+                  <span className="block font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                     {stat.value}
                   </span>
-                  <span className="mt-0.5 block font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                  <span className="mt-1 block text-[10px] leading-4 text-muted-foreground sm:text-[11px]">
                     {stat.label}
                   </span>
                 </dd>
@@ -190,125 +173,84 @@ export default function HeroBanner({ featured }) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 26 }}
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
-          className="relative mx-auto w-full max-w-[27rem] lg:mr-0 lg:max-w-none"
+          transition={{ duration: 0.7, delay: 0.1 }}
+          className="relative mx-auto w-full max-w-[34rem] lg:mr-0 lg:max-w-none"
         >
-          {/* offset plate behind the frame */}
           <div
             aria-hidden="true"
-            className="absolute -right-3 -top-3 hidden size-full rounded-[30px] border border-ember/35 sm:block"
+            className="absolute -inset-3 rotate-2 rounded-[2rem] border border-primary/15 bg-primary/[0.035] sm:-inset-4"
           />
 
-          <div className="relative overflow-hidden rounded-[30px] border border-border bg-background p-2 shadow-[0_44px_90px_-56px_rgba(27,20,16,0.65)]">
-            <div className="relative aspect-[4/3.9] overflow-hidden rounded-[24px] bg-secondary">
+          <div className="relative overflow-hidden rounded-[1.65rem] border border-border/70 bg-card p-2 shadow-[0_36px_90px_-42px_rgba(10,20,40,0.55)] sm:rounded-[2rem] sm:p-2.5">
+            <div className="relative aspect-[0.94/1] overflow-hidden rounded-[1.25rem] bg-secondary sm:rounded-[1.55rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={item?.image || IMAGE_FALLBACK}
                 alt={item?.name || "Featured construction equipment"}
                 className="size-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#150f0b] via-[#150f0b]/25 to-[#150f0b]/5" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08111f]/95 via-[#08111f]/15 to-[#08111f]/10" />
 
-              <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-black/40 px-2 py-1 font-mono text-[8.5px] uppercase tracking-[0.16em] text-white backdrop-blur">
-                <span className="size-1.5 rounded-full bg-ember" />
-                Live listing
-              </span>
+              <div className="absolute left-4 right-4 top-4 flex items-start justify-between gap-3 sm:left-5 sm:right-5 sm:top-5">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-[#08111f]/55 px-3 py-2 text-[10px] font-medium text-white backdrop-blur-md">
+                  <span className="size-1.5 rounded-full bg-primary" />
+                  Available near you
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-2 text-[10px] font-bold text-slate-900 shadow-lg">
+                  <BadgeCheck className="size-3.5 text-primary" aria-hidden="true" />
+                  Verified
+                </span>
+              </div>
 
-              <div className="absolute inset-x-4 bottom-4 text-white">
-                <p className="font-mono text-[8.5px] uppercase tracking-[0.18em] text-ember">
-                  Featured this week
+              <div className="absolute inset-x-5 bottom-5 text-white sm:inset-x-7 sm:bottom-7">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/65">
+                  Ready for your next project
                 </p>
-                <p className="mt-1.5 line-clamp-1 font-heading text-xl font-bold leading-tight">
-                  {item?.name || "CAT 320 Excavator"}
-                </p>
-                <p className="mt-1.5 flex items-center gap-1 text-[11px] text-white/60">
-                  <MapPin className="size-3" aria-hidden="true" />
-                  {item?.location || "Dhanmondi, Dhaka"}
-                </p>
+                <div className="mt-2 flex items-end justify-between gap-4">
+                  <div className="min-w-0">
+                    <p className="line-clamp-2 font-heading text-2xl font-bold leading-tight sm:text-[2rem]">
+                      {item?.name || "CAT 320 Excavator"}
+                    </p>
+                    <p className="mt-2 flex items-center gap-1.5 text-xs text-white/70">
+                      <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{item?.location || "Dhanmondi, Dhaka"}</span>
+                    </p>
+                  </div>
+                  <Link
+                    href={listingHref}
+                    aria-label={`View ${item?.name || "featured equipment"}`}
+                    className="grid size-11 shrink-0 place-items-center rounded-full bg-white text-slate-900 transition hover:bg-primary hover:text-primary-foreground"
+                  >
+                    <ArrowUpRight className="size-5" aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
             </div>
 
-            {/* price + rating footer, inside the card so nothing overlaps */}
-            <div className="flex items-center justify-between gap-3 px-3 pb-1.5 pt-3.5">
+            <div className="flex items-center justify-between gap-3 px-3 pb-1 pt-3 sm:px-4 sm:pt-4">
               <div>
                 <p className="font-heading text-lg font-bold leading-none text-foreground">
                   {price}
-                  <span className="ml-1 font-mono text-[9px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
+                  <span className="ml-1.5 text-[11px] font-medium text-muted-foreground">
                     / {unit}
                   </span>
                 </p>
-                <p className="mt-2 flex items-center gap-1.5 text-[10px] text-muted-foreground">
-                  <span className="flex items-center gap-0.5">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <Star key={star} className="size-2.5 fill-ember text-ember" aria-hidden="true" />
-                    ))}
-                  </span>
-                  4.9 · 132 rentals
+                <p className="mt-2 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+                  <Star className="size-3.5 fill-primary text-primary" aria-hidden="true" />
+                  <span className="font-semibold text-foreground">4.9</span>
+                  <span>· 132 rentals</span>
                 </p>
               </div>
-              <Link
-                href={listingHref}
-                className="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-primary px-3.5 text-[11.5px] font-semibold text-primary-foreground transition hover:opacity-90"
-              >
-                View listing <ArrowUpRight className="size-3" aria-hidden="true" />
-              </Link>
-            </div>
-          </div>
-
-          {/* verified owner tag */}
-          <div className="absolute -left-3 top-7 z-10 hidden items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 shadow-[0_16px_35px_-22px_rgba(27,20,16,0.65)] sm:flex lg:-left-6">
-            <span className="grid size-6 place-items-center rounded-full bg-ember/15 text-ember-ink dark:text-ember">
-              <BadgeCheck className="size-3.5" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[10.5px] font-semibold leading-tight text-foreground">
-                Owner verified
-              </p>
-              <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">
-                ID + ownership checked
-              </p>
-            </div>
-          </div>
-
-          {/* insured handover tag */}
-          <div className="absolute -right-2 top-7 z-10 hidden items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 shadow-[0_16px_35px_-22px_rgba(27,20,16,0.65)] sm:flex lg:-right-5">
-            <span className="grid size-7 place-items-center rounded-lg bg-ember/12 text-ember-ink dark:text-ember">
-              <ShieldCheck className="size-4" aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-[10.5px] font-semibold leading-tight text-foreground">
-                Insured handover
-              </p>
-              <p className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted-foreground">
-                Every booking protected
+              <p className="text-right text-[10px] leading-4 text-muted-foreground">
+                Secure booking
+                <br />
+                Trusted local owner
               </p>
             </div>
           </div>
         </motion.div>
-      </div>
-
-      <div className="relative border-t border-border bg-background/60">
-        <div className="flex overflow-hidden py-3">
-          {[0, 1].map((copy) => (
-            <div
-              key={copy}
-              aria-hidden={copy === 1}
-              className="flex shrink-0 animate-marquee items-center gap-7 pr-7"
-            >
-              {TICKER.map((label) => (
-                <span
-                  key={label}
-                  className="flex items-center gap-7 font-mono text-[9px] uppercase tracking-[0.24em] text-muted-foreground/70"
-                >
-                  {label}
-                  <span className="size-1 rotate-45 bg-ember/70" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

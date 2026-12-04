@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Clock3, LifeBuoy, ShieldCheck, Wrench } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 import ContactForm from "@/components/contact/ContactForm";
 
 export const metadata = {
@@ -32,7 +33,8 @@ const CHANNELS = [
 export default function ContactPage() {
   return (
     <>
-      <section className="relative overflow-hidden border-b border-border bg-paper blueprint">
+      <AmbientBackdrop />
+      <section className="relative overflow-hidden border-b border-border">
         <div className="container-x py-14 sm:py-18">
           <p className="eyebrow">
             <span className="h-px w-6 bg-primary/70" />
@@ -83,7 +85,7 @@ export default function ContactPage() {
               </div>
             ))}
 
-            <div className="rounded-xl border border-border bg-ink p-5 text-white blueprint-inverse">
+            <div className="rounded-xl border border-border bg-ink p-5 text-white">
               <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-primary">
                 Before you write
               </p>

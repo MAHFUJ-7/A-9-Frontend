@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { BadgeCheck, ShieldCheck, Sparkles } from "lucide-react";
+import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 import Logo from "@/components/brand/Logo";
 
 export default function AuthShell({ children, eyebrow = "Account" }) {
   return (
-    <div className="container-x py-8 sm:py-12">
-      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-60px_rgba(30,20,10,0.55)] lg:grid-cols-[0.95fr_1.05fr]">
-        <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-8 text-white blueprint-inverse lg:flex">
+    <div className="relative container-x py-8 sm:py-12">
+      <AmbientBackdrop />
+      <div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-60px_rgba(30,20,10,0.55)] backdrop-blur-sm lg:grid-cols-[0.95fr_1.05fr]">
+        <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-8 text-white lg:flex">
           <div className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-lime/15 blur-3xl" />
           <div className="relative">
             <Logo dark />
