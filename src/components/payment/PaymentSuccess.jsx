@@ -181,8 +181,8 @@ function PaymentSuccess({ sessionId, bookingId, sandbox }) {
             You&apos;re booked and ready to go.
           </h1>
           <p className="mx-auto mt-3 max-w-xl text-[13px] leading-6 text-muted-foreground">
-            {state.message} The owner has been notified and your contact details are
-            now available to them for the handover.
+            {state.message} Your contact details are now available to the owner for the
+            handover.
           </p>
         </div>
 
@@ -284,7 +284,7 @@ function PaymentSuccess({ sessionId, bookingId, sandbox }) {
         <div className="mt-6 flex flex-col items-center justify-between gap-3 sm:flex-row">
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <ShieldCheck className="size-3.5 text-primary" />
-            A receipt has been sent to {booking.customerEmail || "your email"}.
+            Your receipt is saved with this booking and in My Rentals.
           </p>
           <div className="flex flex-wrap gap-2">
             <Link
