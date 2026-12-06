@@ -12,6 +12,7 @@ import {
   Star,
 } from "lucide-react";
 import { formatCurrency, rentalUnitLabel } from "@/lib/format";
+import { sizedImage } from "@/lib/image";
 
 const POPULAR = [
   { label: "Excavators", query: "excavator" },
@@ -187,8 +188,10 @@ export default function HeroBanner({ featured }) {
             <div className="relative aspect-[0.94/1] overflow-hidden rounded-[1.25rem] bg-secondary sm:rounded-[1.55rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={item?.image || IMAGE_FALLBACK}
+                src={sizedImage(item?.image || IMAGE_FALLBACK, 900)}
                 alt={item?.name || "Featured construction equipment"}
+                fetchPriority="high"
+                decoding="async"
                 className="size-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#08111f]/95 via-[#08111f]/15 to-[#08111f]/10" />

@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import AppToaster from "@/components/providers/AppToaster";
 import AuthTokenBridge from "@/components/providers/AuthTokenBridge";
+import { API_BASE } from "@/lib/api";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -41,6 +42,11 @@ export default function RootLayout({ children }) {
       suppressHydrationWarning
       className={`dark ${inter.variable} ${manrope.variable} ${jetbrains.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="preconnect" href="https://images.unsplash.com" />
+        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        {API_BASE ? <link rel="preconnect" href={API_BASE} crossOrigin="" /> : null}
+      </head>
       <body className="flex min-h-full flex-col bg-background">
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
         <AuthTokenBridge />

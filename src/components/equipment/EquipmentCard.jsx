@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, ImageOff, MapPin } from "lucide-react";
 import { categoryShortName } from "@/lib/categories";
 import { formatCurrency, rentalUnitLabel } from "@/lib/format";
+import { sizedImage } from "@/lib/image";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 
 export default function EquipmentCard({ item, href, footer }) {
@@ -14,9 +15,10 @@ export default function EquipmentCard({ item, href, footer }) {
         {item.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={item.image}
+            src={sizedImage(item.image, 640)}
             alt={item.name}
             loading="lazy"
+            decoding="async"
             className="size-full object-cover transition duration-500 group-hover:scale-[1.04]"
           />
         ) : (

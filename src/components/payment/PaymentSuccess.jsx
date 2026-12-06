@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import AmbientBackdrop from "@/components/layout/AmbientBackdrop";
 import { authFetch } from "@/lib/client-api";
+import { sizedImage } from "@/lib/image";
 import { formatCurrency, formatDateRange } from "@/lib/format";
 
 function ReceiptRow({ label, value, strong = false }) {
@@ -203,7 +204,7 @@ function PaymentSuccess({ sessionId, bookingId, sandbox }) {
             <div className="relative h-28 w-full shrink-0 overflow-hidden rounded-lg bg-secondary sm:w-36">
               {booking.equipmentImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={booking.equipmentImage} alt="" className="size-full object-cover" />
+                <img src={sizedImage(booking.equipmentImage, 160)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
               ) : (
                 <span className="grid size-full place-items-center text-muted-foreground">
                   <ImageOff className="size-6" />

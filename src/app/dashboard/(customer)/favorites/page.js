@@ -11,6 +11,7 @@ import { formatCurrency, rentalUnitLabel } from "@/lib/format";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 import EmptyState, { EmptyStateLink } from "@/components/ui-bits/EmptyState";
+import { sizedImage } from "@/lib/image";
 
 export default function FavoritesPage() {
   const { data, loading, error, refetch } = useApi("/api/favorites");
@@ -113,7 +114,7 @@ export default function FavoritesPage() {
                           <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
                             {item.image ? (
                               // eslint-disable-next-line @next/next/no-img-element
-                              <img src={item.image} alt="" className="size-full object-cover" />
+                              <img src={sizedImage(item.image, 160)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
                             ) : (
                               <ImageOff className="size-4 text-muted-foreground" />
                             )}

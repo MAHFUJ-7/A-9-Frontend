@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { authFetch } from "@/lib/client-api";
 import { useApi } from "@/hooks/use-api";
 import { formatDate, initials } from "@/lib/format";
+import { sizedImage } from "@/lib/image";
 
 function Stars({ rating = 0, className = "size-3.5" }) {
   return (
@@ -92,7 +93,13 @@ export default function EquipmentReviews({ equipmentId, canWrite = false }) {
                 <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-secondary text-[10px] font-bold text-primary">
                   {review.avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={review.avatar} alt="" className="size-full object-cover" />
+                    <img
+                      src={sizedImage(review.avatar, 96)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
                   ) : (
                     initials(review.name)
                   )}

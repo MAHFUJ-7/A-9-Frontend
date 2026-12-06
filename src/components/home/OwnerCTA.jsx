@@ -27,7 +27,7 @@ export default function OwnerCTA() {
           <div className="relative min-h-64 overflow-hidden bg-ink lg:min-h-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1200&q=80"
+              src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=640&q=65"
               alt="Equipment owner on site"
               className="absolute inset-0 size-full object-cover opacity-80"
             />

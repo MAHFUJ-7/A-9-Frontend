@@ -18,6 +18,7 @@ import { formatCurrency, formatDate, formatDateRange } from "@/lib/format";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatCard from "@/components/ui-bits/StatCard";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
+import { sizedImage } from "@/lib/image";
 import EmptyState, { EmptyStateLink } from "@/components/ui-bits/EmptyState";
 import { BRAND_MUTED as COLOR_MUTED, BRAND_ORANGE as COLOR_BRAND } from "@/lib/colors";
 
@@ -136,7 +137,7 @@ export default function MyRentalsPage() {
                         <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
                           {booking.equipmentImage ? (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={booking.equipmentImage} alt="" className="size-full object-cover" />
+                            <img src={sizedImage(booking.equipmentImage, 160)} alt="" loading="lazy" decoding="async" className="size-full object-cover" />
                           ) : (
                             <ImageOff className="size-4 text-muted-foreground" />
                           )}

@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, Quote, Star } from "lucide-react";
 import Link from "next/link";
 import SectionHeading from "@/components/ui-bits/SectionHeading";
+import { sizedImage } from "@/lib/image";
 
 function Stars({ rating = 5 }) {
   return (
@@ -92,7 +93,13 @@ export default function ReviewsSection({ reviews = [] }) {
                 <span className="grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-secondary text-[10px] font-bold text-primary">
                   {review.avatar ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={review.avatar} alt="" className="size-full object-cover" />
+                    <img
+                      src={sizedImage(review.avatar, 96)}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="size-full object-cover"
+                    />
                   ) : (
                     review.name?.charAt(0)
                   )}

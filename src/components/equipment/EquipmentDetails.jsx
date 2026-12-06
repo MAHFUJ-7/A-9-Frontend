@@ -26,6 +26,7 @@ import { authFetch } from "@/lib/client-api";
 import { useApi } from "@/hooks/use-api";
 import { categoryShortName } from "@/lib/categories";
 import { formatCurrency, formatDate, rentalUnitLabel } from "@/lib/format";
+import { sizedImage } from "@/lib/image";
 import { normalizeRole } from "@/lib/roles";
 import StatusBadge from "@/components/ui-bits/StatusBadge";
 import BookingDialog from "@/components/equipment/BookingDialog";
@@ -194,7 +195,13 @@ export default function EquipmentDetails({ id, paymentCancelled = false }) {
             <div className="relative overflow-hidden rounded-2xl border border-border bg-secondary">
               {item.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.image} alt={item.name} className="aspect-[4/3] w-full object-cover" />
+                <img
+                  src={sizedImage(item.image, 960)}
+                  alt={item.name}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-cover"
+                />
               ) : (
                 <div className="grid aspect-[4/3] place-items-center text-muted-foreground">
                   <ImageOff className="size-10" />
@@ -277,7 +284,13 @@ export default function EquipmentDetails({ id, paymentCancelled = false }) {
                   <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg bg-primary/12 font-heading text-sm font-bold text-primary">
                     {item.ownerImage ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={item.ownerImage} alt="" className="size-full object-cover" />
+                      <img
+                        src={sizedImage(item.ownerImage, 96)}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="size-full object-cover"
+                      />
                     ) : (
                       (item.ownerName || "O").charAt(0).toUpperCase()
                     )}
