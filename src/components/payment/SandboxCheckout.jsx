@@ -130,7 +130,7 @@ export default function SandboxCheckout({ bookingId }) {
           <p className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-primary">Sandbox checkout</p>
           <h1 className="display mt-2 text-3xl leading-[1.05] sm:text-4xl">Confirm your reservation.</h1>
           <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-6 text-muted-foreground">
-            Stripe is not configured on this deployment, so this booking uses the built-in
+            Card processing is disabled on this deployment, so this booking uses the built-in
             sandbox. No card is charged and no real money moves.
           </p>
         </div>
@@ -186,10 +186,9 @@ export default function SandboxCheckout({ bookingId }) {
           <div className="mx-5 mb-5 rounded-lg border border-amber-500/25 bg-amber-500/10 p-3.5">
             <p className="flex items-start gap-2 text-[11px] leading-5 text-amber-700 dark:text-amber-300">
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
-              Sandbox mode: the server has no <code className="font-mono">STRIPE_SECRET_KEY</code>,
-              so this step records the payment locally instead of charging a card. Add a Stripe
-              test key to the API environment to switch this page over to real Stripe Checkout
-              automatically.
+              Sandbox mode: card processing is disabled on this deployment, so this step
+              records the payment locally without charging a card. The booking, receipt and
+              owner workflow are identical to a real payment.
             </p>
           </div>
 
