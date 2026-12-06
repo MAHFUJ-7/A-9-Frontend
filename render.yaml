@@ -1,0 +1,51 @@
+# Render Blueprint for the RentForge front-end (Next.js).
+#
+# Deploy from this repository with "New +" -> "Blueprint", or create a Web
+# Service manually and copy the values from the Environment list below.
+#
+# IMPORTANT: this app talks to the Express API both from the browser and from
+# the server, so NEXT_PUBLIC_API_URL must be the PUBLIC https URL of the API.
+# Pointing it at localhost works on your machine and fails on Render.
+services:
+  - type: web
+    name: a-9-frontend
+    runtime: node
+    region: oregon
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /login
+    envVars:
+      # ---- Build-time (baked into the client bundle, must be PUBLIC URLs) ----
+      - key: NODE_VERSION
+        value: "22"
+      - key: NEXT_PUBLIC_APP_URL
+        value: https://a-9-frontend.onrender.com
+      - key: NEXT_PUBLIC_API_URL
+        sync: false # https://a-9-backend.onrender.com
+      - key: NEXT_PUBLIC_BETTER_AUTH_URL
+        value: https://a-9-frontend.onrender.com
+      - key: NEXT_PUBLIC_IMGBB_API_KEY
+        sync: false # optional: enables the image uploader
+
+      # ---- Runtime (server side only, secret) ----
+      - key: BETTER_AUTH_URL
+        value: https://a-9-frontend.onrender.com
+      - key: BETTER_AUTH_TRUSTED_ORIGINS
+        value: https://a-9-frontend.onrender.com,http://localhost:3000
+      - key: BETTER_AUTH_SECRET
+        sync: false
+      - key: BETTER_AUTH_MONGODB_URI
+        sync: false # same Atlas cluster as the API
+      - key: BETTER_AUTH_DB_NAME
+        value: equipment-rental
+      - key: JWT_SECRET
+        sync: false # MUST be byte-identical to the API's JWT_SECRET
+      - key: JWT_ISSUER
+        value: rentforge:auth
+      - key: JWT_AUDIENCE
+        value: rentforge:api
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
