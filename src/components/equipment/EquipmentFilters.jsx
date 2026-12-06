@@ -35,8 +35,6 @@ export default function EquipmentFilters() {
     push({ search: search.trim() });
   };
 
-  // Price inputs are committed on blur / Enter so the list does not refetch on
-  // every keystroke. A reversed range is silently swapped instead of erroring.
   const applyPrice = () => {
     let low = minPrice.trim();
     let high = maxPrice.trim();

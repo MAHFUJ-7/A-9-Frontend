@@ -3,10 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { authFetch } from "@/lib/client-api";
 
-/**
- * Small data-fetching hook for dashboard screens. `path` may be null to pause
- * the request until the screen knows what it needs.
- */
 export function useApi(path) {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);

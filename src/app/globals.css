@@ -61,11 +61,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/*
-  RENTFORGE design tokens — black, white and signal orange.
-  Dark is the primary experience; light is a clean white alternative.
-  Orange is reserved for actions, focus and brand accents.
-*/
+
 :root {
   --radius: 0.625rem;
   --background: #ffffff;
@@ -206,7 +202,7 @@
   .field-input {
     @apply h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-ring focus:ring-4 focus:ring-ring/15;
   }
-  /* Full-bleed dark forge section used for heroes and CTAs */
+  
   .ink-section {
     @apply bg-ink text-ink-foreground;
   }
@@ -216,7 +212,7 @@
   .stat-value {
     @apply font-heading text-3xl font-bold tracking-tight tabular-nums;
   }
-  /* Brand highlight marker for key words in headings */
+  
   .brand-marker {
     @apply relative inline-block;
   }
@@ -265,18 +261,7 @@
   }
 }
 
-/*
-  ── Ambient backdrop ────────────────────────────────────────────────
-  A fixed, GPU-composited atmosphere behind every non-home surface.
-  Layered, back to front:
-    1. base vignette      — depth at the edges
-    2. aurora orbs        — three drifting colour fields (palette tokens)
-    3. sheen              — slow diagonal light sweep
-    4. grain              — breaks up gradient banding, adds film texture
-    5. veil               — keeps the reading column calm
-  Only `transform` animates, so it stays on the compositor. Motion is
-  fully disabled under prefers-reduced-motion.
-*/
+
 @layer components {
   .ambient-scene {
     position: fixed;
@@ -286,7 +271,7 @@
     pointer-events: none;
   }
 
-  /* 1 ── Vignette base */
+  
   .ambient-base {
     position: absolute;
     inset: 0;
@@ -300,7 +285,7 @@
     opacity: 1;
   }
 
-  /* 2 ── Aurora orbs */
+  
   .ambient-blob {
     position: absolute;
     border-radius: 50%;
@@ -340,7 +325,7 @@
     animation-duration: 40s;
   }
 
-  /* 3 ── Slow light sweep */
+  
   .ambient-sheen {
     position: absolute;
     inset: -40% -20%;
@@ -354,7 +339,7 @@
     will-change: transform;
   }
 
-  /* 4 ── Film grain (kills banding on the large gradients) */
+  
   .ambient-grain {
     position: absolute;
     inset: 0;
@@ -364,7 +349,7 @@
     background-size: 160px 160px;
   }
 
-  /* 5 ── Legibility veil over the reading column */
+  
   .ambient-veil {
     position: absolute;
     inset: 0;
@@ -373,12 +358,7 @@
       linear-gradient(to bottom, transparent 62%, color-mix(in oklch, var(--background) 72%, transparent) 100%);
   }
 
-  /*
-    Light mode needs a much lighter touch: the same opacities that read as
-    atmosphere on a dark canvas turn into heavy washes on a pale one. Here
-    the orbs are muted, and the veil does more of the work so body copy keeps
-    its contrast.
-  */
+  
   .ambient-blob--a {
     opacity: 0.13;
   }

@@ -204,7 +204,6 @@ function CodeBlockLine({
   children,
   ...props
 }) {
-  // An empty line holds a newline so copying a selection keeps blank lines.
   const empty =
     children === undefined ||
     children === null ||

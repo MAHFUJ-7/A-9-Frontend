@@ -7,11 +7,6 @@ export async function getServerSession() {
   return auth.api.getSession({ headers: await headers() });
 }
 
-/**
- * Better Auth caches the session user, so a role changed by an admin (or by the
- * owner upgrade flow) can lag behind the cookie. Read the role from MongoDB so
- * route guards always agree with the Express API, which also reads the database.
- */
 async function resolveRole(session) {
   const email = session?.user?.email?.toLowerCase();
   if (email) {
@@ -19,7 +14,6 @@ async function resolveRole(session) {
       const user = await authDb.collection("users").findOne({ email }, { projection: { role: 1 } });
       if (user?.role) return normalizeRole(user.role);
     } catch {
-      // Fall back to the session value when the database is unreachable.
     }
   }
   return normalizeRole(session?.user?.role);

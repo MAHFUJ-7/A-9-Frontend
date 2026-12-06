@@ -1,20 +1,9 @@
-/**
- * Seed demo accounts, inventory, reviews and rental history.
- *
- * Usage:
- *   npm run seed
- *
- * Reads .env.local / .env from the front-end directory. The database must be
- * the same one configured as BETTER_AUTH_MONGODB_URI. Demo account passwords
- * are intentionally printed at the end so they can be used in the submission.
- */
 import { MongoClient, ObjectId } from "mongodb";
 
 for (const file of [".env.local", ".env"]) {
   try {
     process.loadEnvFile(file);
   } catch {
-    // Missing env files are fine; shell variables may be used instead.
   }
 }
 
@@ -643,8 +632,6 @@ if (existingSeedBookings === 0 && approved.length >= 4) {
   console.log("  rentals  existing demo bookings kept");
 }
 
-// The review form only appears for renters with a completed rental, so make
-// sure the main demo customer has one. Existing data is never modified.
 if (customer && approved.length) {
   const hasCompleted = await bookings.findOne({
     customerEmail: DEMO_CUSTOMER_EMAIL,
@@ -690,7 +677,6 @@ if (customer && approved.length) {
   }
 }
 
-// Ensure the demo customer sees a saved item on the favorites page.
 if (customer && approved.length) {
   await favorites.updateOne(
     { userEmail: DEMO_CUSTOMER_EMAIL, equipmentId: approved[0]._id.toString() },

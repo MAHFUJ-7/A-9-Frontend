@@ -1,17 +1,3 @@
-/**
- * AmbientBackdrop
- *
- * A fixed, purely-CSS atmosphere behind every non-home page. Nothing here
- * hydrates — the whole scene is one server-rendered tree with animations
- * driven by CSS keyframes, so it costs no JavaScript.
- *
- * Back to front: vignette, three drifting aurora orbs, a slow light sweep,
- * film grain, then a veil that
- * keeps the reading column calm.
- *
- * Colours come from palette tokens, so the scene re-tints with the theme.
- * Motion is switched off under prefers-reduced-motion.
- */
 export default function AmbientBackdrop() {
   return (
     <div aria-hidden="true" className="ambient-scene">

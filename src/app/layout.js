@@ -32,11 +32,6 @@ export const metadata = {
     "Rent professional equipment from verified owners — construction, photography, agriculture, vehicles, electronics and event gear. Transparent pricing, secure checkout.",
 };
 
-/**
- * Dark is the default look (graphite canvas). The inline script removes the
- * class before first paint only when a visitor explicitly chose light, so the
- * page never flashes the wrong theme on reload.
- */
 const themeInit = `(function(){try{if(localStorage.getItem("rentforge-theme")==="light"){document.documentElement.classList.remove("dark")}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {

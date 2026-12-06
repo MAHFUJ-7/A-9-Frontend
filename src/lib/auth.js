@@ -22,13 +22,6 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
   };
 }
 
-/**
- * Origins allowed to start an auth flow. Production should list the canonical
- * app URL (plus any preview/staging domains) in BETTER_AUTH_TRUSTED_ORIGINS;
- * every configured app URL is merged in so a single value cannot silently
- * break sign-in. In development the usual localhost ports are added because
- * the dev server and production server often run side by side.
- */
 function buildTrustedOrigins() {
   const configured = [
     process.env.BETTER_AUTH_TRUSTED_ORIGINS,
@@ -67,10 +60,6 @@ export const auth = betterAuth({
   socialProviders,
   advanced: {
     ipAddress: {
-      // Vercel and Render both terminate TLS in front of the app, so the real
-      // client IP only exists in these headers. Without this, Better Auth
-      // cannot resolve a caller and rate-limits every visitor through one
-      // shared bucket, which shows up as 429s for unrelated users.
       ipAddressHeaders: ["x-forwarded-for", "x-real-ip"],
     },
   },
@@ -78,9 +67,6 @@ export const auth = betterAuth({
     enabled: true,
     window: 60,
     max: 120,
-    // The default sign-in rule allows only 3 attempts per 10 seconds, which a
-    // normal person can hit while retrying a typo. This keeps brute force slow
-    // without locking anyone out of their own demo account.
     customRules: {
       "/sign-in/*": { window: 60, max: 20 },
       "/sign-up/*": { window: 60, max: 10 },

@@ -63,7 +63,6 @@ export default function EditEquipmentDialog({ open, onClose, item, onSaved, canM
         price: Number(form.price),
         quantity: Number(form.quantity),
       };
-      // Only admins may change the moderation status; owners resubmit by editing.
       if (!canModerate) delete payload.status;
       await authFetch(`/api/equipment/${item.id}`, {
         method: "PATCH",

@@ -6,12 +6,12 @@ RentForge is a full-stack equipment rental marketplace where people can rent pro
 
 | Item | URL |
 | --- | --- |
-| Live site (client) | _add the deployed Vercel URL, e.g. `https://rentforge.vercel.app`_ |
-| Backend API | _add the deployed Express URL, e.g. `https://rentforge-api.onrender.com`_ |
-| Front-end repository | _add the front-end GitHub URL_ |
-| Backend repository | _add the backend GitHub URL_ |
+| Live site (client) | https://a-9-frontend.onrender.com/ |
+| Backend API | _pending — add the deployed Express URL once the API is live_ |
+| Front-end repository | https://github.com/MAHFUJ-7/A-9-Frontend |
+| Backend repository | https://github.com/MAHFUJ-7/A-9-Backend |
 
-> Replace the four values above before submitting — everything else in this README is final.
+> The backend API URL is the only value still missing. Add it here and in the deployment settings once the Express service is deployed.
 
 **Demo accounts** (created by `npm run seed`)
 

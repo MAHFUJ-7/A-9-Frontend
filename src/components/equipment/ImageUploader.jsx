@@ -4,12 +4,6 @@ import { useRef, useState } from "react";
 import { ImagePlus, Link2, Loader2, X } from "lucide-react";
 import { toast } from "sonner";
 
-/**
- * imgbb-backed image picker with a URL fallback.
- *
- * `variant="avatar"` renders a compact square preview for profile photos;
- * the default variant is the wide 16:9 equipment preview.
- */
 export default function ImageUploader({
   value,
   onChange,

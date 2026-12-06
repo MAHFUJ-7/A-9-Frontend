@@ -1,9 +1,5 @@
 const base = () => (process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000").replace(/\/+$/, "");
 
-/**
- * Only the public pages are listed: equipment details are login-gated by the
- * proxy, so advertising them would send crawlers into a redirect.
- */
 export default function sitemap() {
   const root = base();
   const pages = [

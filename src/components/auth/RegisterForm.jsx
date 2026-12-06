@@ -17,10 +17,6 @@ const rules = [
   { key: "lower", label: "One lowercase letter", test: (value) => /[a-z]/.test(value) },
 ];
 
-/**
- * Only customers and owners can self-register. Admin accounts are promoted by
- * an existing admin, which is why admin is not offered here.
- */
 const ACCOUNT_TYPES = [
   {
     role: "customer",
@@ -92,9 +88,6 @@ export default function RegisterForm() {
         return;
       }
 
-      // Better Auth always creates `customer` (role is not a client-settable
-      // field). Owners then use the supported promotion endpoint, so a buyer
-      // can never self-assign admin.
       if (accountType === "owner") {
         await getBackendToken({ force: true }).catch(() => {});
         await authFetch("/api/users/me/become-owner", { method: "PATCH" }).catch(() => {});

@@ -18,10 +18,6 @@ import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
 import { getBackendToken } from "@/lib/auth-token";
 
-/**
- * Demo logins. Selecting a role fills the form, so a reviewer can get into any
- * dashboard in one click while still being able to type other credentials.
- */
 const DEMO_ACCOUNTS = [
   {
     role: "customer",
@@ -81,8 +77,6 @@ export default function LoginForm() {
       }
       await getBackendToken({ force: true }).catch(() => {});
       toast.success("Welcome back to RentForge.");
-      // /dashboard resolves the real role server-side, so a customer signing in
-      // from the owner panel still lands on the dashboard they can access.
       router.push(callbackUrl);
       router.refresh();
     } catch (err) {
