@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getSessionCookie } from "better-auth/cookies";
 
-const protectedPrefixes = ["/dashboard", "/equipment/", "/payment/success"];
+const protectedPrefixes = ["/dashboard", "/equipment/", "/payment/success", "/payment/sandbox"];
 
 export function proxy(request) {
   const { pathname } = request.nextUrl;
@@ -19,5 +19,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/equipment/:path*", "/payment/success"],
+  matcher: ["/dashboard/:path*", "/equipment/:path*", "/payment/success", "/payment/sandbox"],
 };

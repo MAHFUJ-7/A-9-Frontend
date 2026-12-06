@@ -244,7 +244,8 @@ export default function BookingDialog({ open, onClose, item }) {
                 {submitting ? "Opening secure checkout…" : "Continue to secure checkout"}
               </button>
               <p className="text-center text-[10px] leading-4 text-muted-foreground">
-                You&apos;ll be redirected to Stripe. Payment is only captured after checkout is complete.
+                You&apos;ll be redirected to secure checkout. Payment is only captured after
+                checkout is complete.
               </p>
             </form>
           </motion.div>

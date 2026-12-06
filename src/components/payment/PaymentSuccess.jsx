@@ -31,32 +31,44 @@ function ReceiptRow({ label, value, strong = false }) {
   );
 }
 
-function PaymentSuccess({ sessionId }) {
+function PaymentSuccess({ sessionId, bookingId, sandbox }) {
   const reduceMotion = useReducedMotion();
   const [state, setState] = useState({
-    status: sessionId ? "confirming" : "missing",
+    status: sessionId ? "confirming" : bookingId ? "loading" : "missing",
     booking: null,
     message: "",
   });
   const started = useRef(false);
 
   useEffect(() => {
-    if (!sessionId || started.current) return;
+    if ((!sessionId && !bookingId) || started.current) return;
     started.current = true;
 
     let active = true;
-    authFetch("/api/payments/confirm", {
-      method: "POST",
-      body: JSON.stringify({ sessionId }),
-    })
+
+    const request = sessionId
+      ? authFetch("/api/payments/confirm", {
+          method: "POST",
+          body: JSON.stringify({ sessionId }),
+        })
+      : authFetch(`/api/bookings/${bookingId}`).then((booking) => {
+          if (booking?.paymentStatus !== "paid") {
+            throw new Error("This booking has not been paid yet.");
+          }
+          return { booking, alreadyProcessed: true };
+        });
+
+    request
       .then((result) => {
         if (!active) return;
         setState({
           status: "paid",
           booking: result?.booking || null,
-          message: result?.alreadyProcessed
-            ? "Payment was already confirmed — everything is in order."
-            : "Payment confirmed and your booking is locked in.",
+          message: sessionId
+            ? result?.alreadyProcessed
+              ? "Payment was already confirmed — everything is in order."
+              : "Payment confirmed and your booking is locked in."
+            : "The sandbox payment was recorded and your booking is locked in.",
         });
       })
       .catch((error) => {
@@ -71,9 +83,10 @@ function PaymentSuccess({ sessionId }) {
     return () => {
       active = false;
     };
-  }, [sessionId]);
+  }, [sessionId, bookingId]);
 
-  if (state.status === "confirming") {
+  if (state.status === "confirming" || state.status === "loading") {
+    const sandboxFlow = !sessionId && Boolean(bookingId);
     return (
       <div className="relative container-x flex min-h-[60vh] items-center justify-center py-16">
         <AmbientBackdrop />
@@ -81,10 +94,13 @@ function PaymentSuccess({ sessionId }) {
           <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/12 text-primary">
             <Loader2 className="size-6 animate-spin" />
           </span>
-          <h1 className="mt-5 font-heading text-2xl font-semibold">Confirming your payment</h1>
+          <h1 className="mt-5 font-heading text-2xl font-semibold">
+            {sandboxFlow ? "Loading your receipt" : "Confirming your payment"}
+          </h1>
           <p className="mx-auto mt-2 max-w-xs text-[12.5px] leading-6 text-muted-foreground">
-            Stripe is completing the charge and we&apos;re writing your booking record.
-            This usually takes a few seconds — please keep this tab open.
+            {sandboxFlow
+              ? "The sandbox payment is recorded. We're loading your booking receipt now."
+              : "Stripe is completing the charge and we're writing your booking record. This usually takes a few seconds — please keep this tab open."}
           </p>
           <div className="mt-6 space-y-2">
             <div className="h-2 animate-pulse rounded-full bg-secondary" />
@@ -116,7 +132,7 @@ function PaymentSuccess({ sessionId }) {
             <div className="mt-5 rounded-lg border border-dashed border-border bg-secondary/30 p-3.5 text-left">
               <p className="flex items-start gap-2 text-[11px] leading-5 text-muted-foreground">
                 <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-primary" />
-                Stripe has already processed the payment. If the status looks wrong,
+                The checkout has already been submitted. If the status looks wrong,
                 refresh this page in a moment or contact support with your booking ID —
                 we&apos;ll reconcile it manually.
               </p>
@@ -143,6 +159,7 @@ function PaymentSuccess({ sessionId }) {
 
   const booking = state.booking || {};
   const bookedOn = booking.paidAt || booking.updatedAt || booking.createdAt;
+  const viaSandbox = sandbox || booking.paymentProvider === "sandbox";
 
   return (
     <div className="relative container-x py-12 lg:py-16">
@@ -203,7 +220,9 @@ function PaymentSuccess({ sessionId }) {
                   <CalendarDays className="size-3" />
                   {booking.startDate && booking.endDate
                     ? formatDateRange(booking.startDate, booking.endDate)
-                    : "Dates confirmed in Stripe"}
+                    : viaSandbox
+                      ? "Dates confirmed at checkout"
+                      : "Dates confirmed in Stripe"}
                 </span>
                 {booking.quantity && <span>Qty {booking.quantity}</span>}
                 {booking.rentalUnits && <span>{booking.rentalUnits} rental unit(s)</span>}
@@ -226,7 +245,7 @@ function PaymentSuccess({ sessionId }) {
               <ReceiptRow label="Owner" value={booking.ownerName || "Verified owner"} />
               <ReceiptRow
                 label="Payment method"
-                value="Stripe Checkout"
+                value={viaSandbox ? "Sandbox checkout" : "Stripe Checkout"}
               />
               <ReceiptRow
                 label="Confirmed"

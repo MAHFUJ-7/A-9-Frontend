@@ -7,11 +7,9 @@ RentForge is a full-stack equipment rental marketplace where people can rent pro
 | Item | URL |
 | --- | --- |
 | Live site (client) | https://a-9-frontend.onrender.com/ |
-| Backend API | _pending — add the deployed Express URL once the API is live_ |
+| Backend API | https://a-9-backend.onrender.com |
 | Front-end repository | https://github.com/MAHFUJ-7/A-9-Frontend |
 | Backend repository | https://github.com/MAHFUJ-7/A-9-Backend |
-
-> The backend API URL is the only value still missing. Add it here and in the deployment settings once the Express service is deployed.
 
 **Demo accounts** (created by `npm run seed`)
 
@@ -146,7 +144,9 @@ The login page can fill any of the demo accounts with one click.
 2. Customer pays on Stripe Checkout.
 3. Stripe redirects to `/payment/success?session_id=…&booking_id=…`.
 4. The success page calls `POST /api/payments/confirm`; the webhook (`checkout.session.completed`) does the same reconciliation.
-5. A shared `finalizePaidSession` helper guarantees the booking is marked paid and stock is decremented only once.
+5. A shared `settlePaidBooking` helper guarantees the booking is marked paid and stock is decremented only once.
+
+If the API has no `STRIPE_SECRET_KEY`, the same endpoint returns a sandbox URL instead of failing. The customer lands on `/payment/sandbox?booking_id=…`, reviews the same server-calculated total and confirms through `POST /api/payments/sandbox-confirm`. The booking, `payments` record and stock decrement are identical — only the card charge is skipped. Adding a Stripe key switches the flow back to real Stripe Checkout automatically.
 
 For local webhook testing:
 
@@ -166,18 +166,18 @@ stripe listen --forward-to localhost:5000/api/payments/webhook
 
 ## Deployment
 
-Deploy the API first: the front end needs its URL, and the API needs the front-end URL for CORS. `front-end/vercel.json` and `backend/render.yaml` are included so both deploys are one click.
+Deploy the API first: the front end needs its URL, and the API needs the front-end URL for CORS. `front-end/render.yaml` and `backend/render.yaml` are included so both deploys are one click.
 
 ### 1. Back end
 
-Deploy the Express API (Render, Railway, Fly.io or similar) with `MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `JWT_ISSUER`, `JWT_AUDIENCE`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `CLIENT_URL` and `NODE_ENV=production`. Confirm `GET /health` returns `{"ok":true}` before continuing. Register the production Stripe webhook at `https://<api-domain>/api/payments/webhook`.
+Deploy the Express API (Render, Railway, Fly.io or similar) with `MONGODB_URI`, `DB_NAME`, `JWT_SECRET`, `JWT_ISSUER`, `JWT_AUDIENCE`, `CLIENT_URL` and `NODE_ENV=production`. Add `STRIPE_SECRET_KEY` + `STRIPE_WEBHOOK_SECRET` for real card payments; without them checkout uses the built-in sandbox. Confirm `GET /health` returns `{"ok":true}` before continuing. Register the production Stripe webhook at `https://<api-domain>/api/payments/webhook` when Stripe is enabled.
 
-### 2. Front end (Vercel)
+### 2. Front end (Render)
 
 1. Import the repository and set the root directory to the front-end package.
 2. Add every variable from the table above, using production values. At minimum: `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `NEXT_PUBLIC_BETTER_AUTH_URL`, `BETTER_AUTH_TRUSTED_ORIGINS`, `BETTER_AUTH_MONGODB_URI`, `BETTER_AUTH_DB_NAME`, `JWT_SECRET`, `JWT_ISSUER`, `JWT_AUDIENCE`.
-3. Set `NEXT_PUBLIC_API_URL` to the deployed API URL, and `NEXT_PUBLIC_APP_URL` / `BETTER_AUTH_URL` to the final Vercel domain.
-4. Add that same Vercel domain to the API's `CLIENT_URL` and to `BETTER_AUTH_TRUSTED_ORIGINS`.
+3. Set `NEXT_PUBLIC_API_URL` to the deployed API URL, and `NEXT_PUBLIC_APP_URL` / `BETTER_AUTH_URL` to the final Render domain.
+4. Add that same Render domain to the API's `CLIENT_URL` and to `BETTER_AUTH_TRUSTED_ORIGINS`.
 5. Deploy, then open `/login` and confirm a demo account signs in — `INVALID_ORIGIN` there means a URL above is stale.
 
 ### 3. Demo data
@@ -188,7 +188,7 @@ Run `npm run seed` from the front-end repository with the production `BETTER_AUT
 
 ## Notes and limitations
 
-- This is an assignment/demo build; Stripe runs in test mode unless live keys are supplied.
+- This is an assignment/demo build; Stripe runs in test mode unless live keys are supplied. Without a Stripe secret key the checkout falls back to the sandbox flow described above.
 - Payouts to owners are recorded as analytics, not automated bank transfers.
 - Contact messages compose an email in the visitor's mail client; no outbound mail service is configured.
-- Google sign-in, image uploads and Stripe are optional for local UI work, but the core rental flow needs MongoDB and Stripe keys.
+- Google sign-in and image uploads are optional for local UI work; the core rental flow needs MongoDB, and Stripe keys enable real card payments (otherwise the sandbox is used).
