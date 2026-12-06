@@ -61,7 +61,7 @@ Most professional equipment sits idle most of the year. RentForge makes it easy 
 
 ## Tech stack
 
-**Front end:** Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, shadcn/base-nova, HeroUI, Framer Motion, Better Auth (MongoDB adapter), MongoDB driver, Recharts, SweetAlert2, Sonner, lucide-react, react-icons, imgbb.
+**Front end:** Next.js 16 (App Router, Turbopack), React 19, Tailwind CSS v4, shadcn/base-nova, Framer Motion, Better Auth (MongoDB adapter), MongoDB driver, Recharts, SweetAlert2, Sonner, lucide-react, react-icons, imgbb.
 
 **Back end:** Node.js, Express 5, MongoDB driver, JWT (`jsonwebtoken`), Stripe, cors, dotenv.
 

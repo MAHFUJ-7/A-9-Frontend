@@ -188,9 +188,9 @@ export default function MyEquipmentRentalPage() {
                   <th className="px-4 py-2.5 font-medium">Customer</th>
                   <th className="px-4 py-2.5 font-medium">Equipment</th>
                   <th className="px-4 py-2.5 font-medium">Duration</th>
-                  <th className="px-4 py-2.5 font-medium">Qty</th>
-                  <th className="px-4 py-2.5 font-medium">Amount</th>
-                  <th className="px-4 py-2.5 font-medium">Payment</th>
+                  <th className="px-4 py-2.5 font-medium">Quantity</th>
+                  <th className="px-4 py-2.5 font-medium">Booking amount</th>
+                  <th className="px-4 py-2.5 font-medium">Payment status</th>
                   <th className="px-4 py-2.5 font-medium">Booking status</th>
                   <th className="px-4 py-2.5 text-right font-medium">Actions</th>
                 </tr>

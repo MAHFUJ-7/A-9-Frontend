@@ -18,7 +18,7 @@ export default function ImageUploader({
   const upload = async (file) => {
     const key = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
     if (!key) {
-      toast.info("Set NEXT_PUBLIC_IMGBB_API_KEY to upload files, or paste an image URL.");
+      toast.info("Image upload is unavailable right now. Paste a direct image URL instead.");
       return;
     }
     if (!file.type.startsWith("image/")) {

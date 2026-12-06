@@ -123,8 +123,8 @@ export default function MyRentalsPage() {
                   <th className="px-4 py-2.5 font-medium">Start date</th>
                   <th className="px-4 py-2.5 font-medium">End date</th>
                   <th className="px-4 py-2.5 font-medium">Booking date</th>
-                  <th className="px-4 py-2.5 font-medium">Total</th>
-                  <th className="px-4 py-2.5 font-medium">Payment</th>
+                  <th className="px-4 py-2.5 font-medium">Total amount</th>
+                  <th className="px-4 py-2.5 font-medium">Payment status</th>
                   <th className="px-4 py-2.5 font-medium">Booking status</th>
                   <th className="px-4 py-2.5 text-right font-medium">Actions</th>
                 </tr>

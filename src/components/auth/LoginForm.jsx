@@ -90,7 +90,14 @@ export default function LoginForm() {
     setError("");
     setGoogleLoading(true);
     try {
-      await signIn.social({ provider: "google", callbackURL: callbackUrl });
+      const { error: authError } = await signIn.social({
+        provider: "google",
+        callbackURL: callbackUrl,
+      });
+      if (authError) {
+        setError("Google sign-in is unavailable right now. Please use email and password.");
+        setGoogleLoading(false);
+      }
     } catch (err) {
       setError(err.message || "Google sign-in is not available right now.");
       setGoogleLoading(false);

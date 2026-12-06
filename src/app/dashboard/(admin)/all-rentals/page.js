@@ -184,7 +184,8 @@ export default function AllRentalsPage() {
                   <th className="px-4 py-2.5 font-medium">Owner</th>
                   <th className="px-4 py-2.5 font-medium">Dates</th>
                   <th className="px-4 py-2.5 font-medium">Amount</th>
-                  <th className="px-4 py-2.5 font-medium">Status</th>
+                  <th className="px-4 py-2.5 font-medium">Payment status</th>
+                  <th className="px-4 py-2.5 font-medium">Booking status</th>
                   <th className="px-4 py-2.5 text-right font-medium">Actions</th>
                 </tr>
               </thead>
@@ -203,16 +204,17 @@ export default function AllRentalsPage() {
                       <p className="mt-0.5 text-[10px] text-muted-foreground">{booking.contactNumber}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="max-w-40 truncate text-[11px] text-muted-foreground">{booking.ownerEmail}</p>
+                      <p className="max-w-40 truncate">{booking.ownerName || "Owner"}</p>
+                      <p className="max-w-40 truncate text-[10px] text-muted-foreground">{booking.ownerEmail}</p>
                     </td>
                     <td className="px-4 py-3 text-[10.5px] text-muted-foreground">
                       {formatDateRange(booking.startDate, booking.endDate)}
                     </td>
                     <td className="px-4 py-3">
                       <p className="font-heading text-[13px] font-semibold">{formatCurrency(booking.totalAmount)}</p>
-                      <div className="mt-1">
-                        <StatusBadge status={booking.paymentStatus} />
-                      </div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={booking.paymentStatus} />
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge status={booking.bookingStatus} />

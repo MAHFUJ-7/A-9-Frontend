@@ -159,10 +159,11 @@ export default function AllUsersPage() {
             <table className="w-full min-w-[640px] text-left text-[12px]">
               <thead>
                 <tr className="border-b border-border bg-secondary/40 font-mono text-[8.5px] uppercase tracking-[0.14em] text-muted-foreground">
-                  <th className="px-4 py-2.5 font-medium">User</th>
+                  <th className="px-4 py-2.5 font-medium">Name</th>
+                  <th className="px-4 py-2.5 font-medium">Email</th>
                   <th className="px-4 py-2.5 font-medium">Joined</th>
                   <th className="px-4 py-2.5 font-medium">Role</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Actions</th>
+                  <th className="px-4 py-2.5 text-right font-medium">Manage</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
@@ -189,15 +190,17 @@ export default function AllUsersPage() {
                                 </span>
                               )}
                             </p>
-                            <p className="truncate text-[10.5px] text-muted-foreground">{user.email}</p>
                           </div>
                         </div>
                       </td>
+                      <td className="px-4 py-3 text-[10.5px] text-muted-foreground">{user.email}</td>
                       <td className="px-4 py-3 text-[10.5px] text-muted-foreground">{formatDate(user.createdAt)}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-1.5">
                           <select
                             value={user.role || "customer"}
+                            title="Change role"
+                            aria-label={`Change role for ${user.name || user.email}`}
                             disabled={isSelf || busy === `${user.id}:role`}
                             onChange={(event) => changeRole(user, event.target.value)}
                             className="h-8 rounded-md border border-input bg-background px-2 capitalize outline-none focus:border-primary disabled:opacity-50"

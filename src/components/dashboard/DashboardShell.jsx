@@ -78,7 +78,7 @@ export default function DashboardShell({ user, role, children }) {
   );
 
   return (
-    <div className="relative container-x py-7 lg:py-10">
+    <div className="relative w-full px-4 py-7 sm:px-6 lg:px-8 lg:py-10 2xl:px-10">
       <AmbientBackdrop />
       <div className="grid gap-7 lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-10">
         <aside className="hidden lg:block">

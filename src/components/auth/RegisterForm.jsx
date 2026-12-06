@@ -113,7 +113,14 @@ export default function RegisterForm() {
     setError("");
     setGoogleLoading(true);
     try {
-      await signIn.social({ provider: "google", callbackURL: "/dashboard" });
+      const { error: authError } = await signIn.social({
+        provider: "google",
+        callbackURL: "/dashboard",
+      });
+      if (authError) {
+        setError("Google sign-up is unavailable right now. Please use email and password.");
+        setGoogleLoading(false);
+      }
     } catch (err) {
       setError(err.message || "Google sign-up is not available right now.");
       setGoogleLoading(false);

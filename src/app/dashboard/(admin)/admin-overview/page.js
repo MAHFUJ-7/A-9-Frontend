@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {
   ArrowUpRight,
+  CheckCircle2,
   CircleDollarSign,
   ClipboardList,
   Package,
@@ -64,7 +65,7 @@ export default function AdminOverviewPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard label="Total users" value={loading ? "—" : data.totalUsers ?? 0} hint={`${data.totalCustomers ?? 0} customers · ${data.totalOwners ?? 0} owners`} icon={Users} />
         <StatCard label="Equipment" value={loading ? "—" : data.totalEquipment ?? 0} hint="All listed items" icon={Package} />
         <StatCard label="Total bookings" value={loading ? "—" : data.totalBookings ?? 0} hint="Across all statuses" icon={ClipboardList} />
@@ -74,6 +75,18 @@ export default function AdminOverviewPage() {
           hint="Paid bookings"
           icon={CircleDollarSign}
           tone="dark"
+        />
+        <StatCard
+          label="Pending approvals"
+          value={loading ? "—" : data.pendingApprovals ?? 0}
+          hint="Listings awaiting review"
+          icon={ShieldAlert}
+        />
+        <StatCard
+          label="Completed rentals"
+          value={loading ? "—" : data.completedRentals ?? 0}
+          hint="Confirmed and completed"
+          icon={CheckCircle2}
         />
       </div>
 

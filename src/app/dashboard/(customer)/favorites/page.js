@@ -158,7 +158,7 @@ export default function FavoritesPage() {
                             ) : (
                               <Heart className="size-3 fill-current" />
                             )}
-                            Remove
+                            Remove favorite
                           </button>
                         </div>
                       </td>
