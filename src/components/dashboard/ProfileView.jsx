@@ -117,7 +117,7 @@ export default function ProfileView() {
         <div className="overflow-hidden rounded-xl border border-border bg-card">
           <div className="relative h-24 bg-ink">
             <div className="absolute inset-x-0 -bottom-8 flex justify-center">
-              <span className="grid size-16 place-items-center overflow-hidden rounded-xl border-4 border-card bg-lime/20 font-heading text-xl font-bold text-lime-foreground shadow-lg">
+              <span className="grid size-16 place-items-center overflow-hidden rounded-xl border-4 border-card bg-brand/20 font-heading text-xl font-bold text-brand-foreground shadow-lg">
                 {form.image ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={form.image} alt="" className="size-full object-cover" />

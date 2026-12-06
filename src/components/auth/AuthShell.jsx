@@ -9,10 +9,10 @@ export default function AuthShell({ children, eyebrow = "Account" }) {
       <AmbientBackdrop />
       <div className="mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-border bg-card shadow-[0_30px_80px_-60px_rgba(30,20,10,0.55)] backdrop-blur-sm lg:grid-cols-[0.95fr_1.05fr]">
         <aside className="relative hidden flex-col justify-between overflow-hidden bg-ink p-8 text-white lg:flex">
-          <div className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-lime/15 blur-3xl" />
+          <div className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-brand/15 blur-3xl" />
           <div className="relative">
             <Logo dark />
-            <p className="mt-10 font-mono text-[9px] uppercase tracking-[0.22em] text-lime">{eyebrow}</p>
+            <p className="mt-10 font-mono text-[9px] uppercase tracking-[0.22em] text-brand">{eyebrow}</p>
             <h2 className="display mt-3 text-3xl leading-[1.05] text-white">
               Gear up without buying in.
             </h2>
@@ -30,7 +30,7 @@ export default function AuthShell({ children, eyebrow = "Account" }) {
               { icon: Sparkles, title: "No hidden fees", text: "Transparent day rates and a clear cancellation window." },
             ].map((item) => (
               <div key={item.title} className="flex gap-3">
-                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-lime/30 bg-lime/10 text-lime">
+                <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-lg border border-brand/30 bg-brand/10 text-brand">
                   <item.icon className="size-4" />
                 </span>
                 <div>

@@ -48,7 +48,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="grid size-8 place-items-center rounded-md border border-white/10 text-white/60 transition hover:border-lime/60 hover:text-lime"
+                className="grid size-8 place-items-center rounded-md border border-white/10 text-white/60 transition hover:border-brand/60 hover:text-brand"
               >
                 <Icon className="size-3.5" />
               </a>
@@ -60,7 +60,7 @@ export default function Footer() {
           <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">Explore</h2>
           <div className="mt-4 flex flex-col gap-2.5">
             {EXPLORE.map((link) => (
-              <Link key={link.href} href={link.href} className="text-[13px] text-white/65 transition hover:text-lime">
+              <Link key={link.href} href={link.href} className="text-[13px] text-white/65 transition hover:text-brand">
                 {link.label}
               </Link>
             ))}
@@ -74,7 +74,7 @@ export default function Footer() {
               <Link
                 key={cat}
                 href={`/all-equipment?category=${encodeURIComponent(cat === "Construction" ? "Construction Equipment" : cat === "Photography" ? "Photography Equipment" : cat === "Vehicles" ? "Vehicles & Transportation" : cat === "Agriculture" ? "Agriculture Equipment" : cat === "Event gear" ? "Event Equipment" : "Electronics")}`}
-                className="text-[13px] text-white/65 transition hover:text-lime"
+                className="text-[13px] text-white/65 transition hover:text-brand"
               >
                 {cat}
               </Link>
@@ -86,7 +86,7 @@ export default function Footer() {
           <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">Account</h2>
           <div className="mt-4 flex flex-col gap-2.5">
             {ACCOUNT.map((link) => (
-              <Link key={link.href} href={link.href} className="text-[13px] text-white/65 transition hover:text-lime">
+              <Link key={link.href} href={link.href} className="text-[13px] text-white/65 transition hover:text-brand">
                 {link.label}
               </Link>
             ))}
@@ -97,21 +97,21 @@ export default function Footer() {
           <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">Get in touch</h2>
           <div className="mt-4 space-y-3 text-[13px] text-white/65">
             <p className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 size-3.5 shrink-0 text-lime" />
+              <MapPin className="mt-0.5 size-3.5 shrink-0 text-brand" />
               Dhanmondi, Dhaka 1205, Bangladesh
             </p>
-            <a href="mailto:hello@rentforge.io" className="flex items-center gap-2.5 transition hover:text-lime">
-              <Mail className="size-3.5 shrink-0 text-lime" />
+            <a href="mailto:hello@rentforge.io" className="flex items-center gap-2.5 transition hover:text-brand">
+              <Mail className="size-3.5 shrink-0 text-brand" />
               hello@rentforge.io
             </a>
-            <a href="tel:+8801700000000" className="flex items-center gap-2.5 transition hover:text-lime">
-              <Phone className="size-3.5 shrink-0 text-lime" />
+            <a href="tel:+8801700000000" className="flex items-center gap-2.5 transition hover:text-brand">
+              <Phone className="size-3.5 shrink-0 text-brand" />
               +880 1700-000000
             </a>
           </div>
           <Link
             href="/all-equipment"
-            className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-md bg-lime px-3.5 text-[12px] font-semibold text-lime-foreground transition hover:opacity-90"
+            className="mt-5 inline-flex h-9 items-center gap-1.5 rounded-md bg-brand px-3.5 text-[12px] font-semibold text-brand-foreground transition hover:opacity-90"
           >
             Find equipment <ArrowUpRight className="size-3.5" />
           </Link>

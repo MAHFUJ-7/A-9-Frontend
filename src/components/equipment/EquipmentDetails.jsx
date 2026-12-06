@@ -201,7 +201,7 @@ export default function EquipmentDetails({ id, paymentCancelled = false }) {
                 </div>
               )}
               <div className="absolute inset-x-4 top-4 flex items-start justify-between gap-2">
-                <span className="rounded-md bg-lime px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-lime-foreground">
+                <span className="rounded-md bg-brand px-2.5 py-1 font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-brand-foreground">
                   {categoryShortName(item.category)}
                 </span>
                 <StatusBadge status={available ? "available" : "unavailable"} label={available ? "Available" : "Booked out"} />

@@ -12,11 +12,10 @@
   --font-heading: var(--font-manrope);
   --font-mono: var(--font-jetbrains);
   --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
   --color-paper: var(--paper);
-  --color-lime: var(--lime);
-  --color-lime-foreground: var(--lime-foreground);
-  --color-navy: var(--navy);
-  --color-navy-foreground: var(--navy-foreground);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
   --color-ember: var(--ember);
   --color-ember-foreground: var(--ember-foreground);
   --color-ember-ink: var(--ember-ink);
@@ -94,16 +93,15 @@
   --gold-foreground: #ffffff;
   --forge: #0a0a0a;
   --forge-foreground: #ffffff;
-  --lime: var(--gold);
-  --lime-foreground: #171717;
-  --navy: var(--forge);
-  --navy-foreground: var(--forge-foreground);
+  --brand: var(--gold);
+  --brand-foreground: var(--gold-foreground);
   --chart-1: #c2410c;
   --chart-2: #f97316;
   --chart-3: #404040;
   --chart-4: #a3a3a3;
   --chart-5: #171717;
   --ink: #0a0a0a;
+  --ink-foreground: #ffffff;
   --paper: #ffffff;
   --sidebar: #ffffff;
   --sidebar-foreground: #171717;
@@ -142,16 +140,15 @@
   --gold-foreground: #171717;
   --forge: #050505;
   --forge-foreground: #ffffff;
-  --lime: var(--gold);
-  --lime-foreground: #171717;
-  --navy: var(--forge);
-  --navy-foreground: var(--forge-foreground);
+  --brand: var(--gold);
+  --brand-foreground: var(--gold-foreground);
   --chart-1: #fb923c;
   --chart-2: #fdba74;
   --chart-3: #b3b3b3;
   --chart-4: #737373;
   --chart-5: #ffffff;
   --ink: #050505;
+  --ink-foreground: #ffffff;
   --paper: #141414;
   --sidebar: #050505;
   --sidebar-foreground: #ffffff;
@@ -180,8 +177,8 @@
     @apply font-heading;
   }
   ::selection {
-    background: color-mix(in oklch, var(--lime) 55%, transparent);
-    color: var(--lime-foreground);
+    background: color-mix(in oklch, var(--brand) 55%, transparent);
+    color: var(--brand-foreground);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -210,8 +207,8 @@
     @apply h-11 w-full rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-ring focus:ring-4 focus:ring-ring/15;
   }
   /* Full-bleed dark forge section used for heroes and CTAs */
-  .navy-section {
-    @apply bg-navy text-navy-foreground;
+  .ink-section {
+    @apply bg-ink text-ink-foreground;
   }
   .hairline {
     @apply border-t border-border;
@@ -219,23 +216,23 @@
   .stat-value {
     @apply font-heading text-3xl font-bold tracking-tight tabular-nums;
   }
-  /* Lime highlight marker for key words in headings */
-  .lime-marker {
+  /* Brand highlight marker for key words in headings */
+  .brand-marker {
     @apply relative inline-block;
   }
-  .lime-marker::after {
+  .brand-marker::after {
     content: "";
     position: absolute;
     left: -0.1em;
     right: -0.1em;
     bottom: 0.08em;
     height: 0.32em;
-    background: var(--lime);
+    background: var(--brand);
     z-index: -1;
     border-radius: 2px;
   }
-  .dark .lime-marker::after {
-    background: color-mix(in oklch, var(--lime) 38%, transparent);
+  .dark .brand-marker::after {
+    background: color-mix(in oklch, var(--brand) 38%, transparent);
   }
 }
 
